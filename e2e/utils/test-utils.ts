@@ -41,6 +41,7 @@ export const PRODUCT_IDS_TEST_E2E = {
   CIBAN: 'prod-ciban',
   CGN: 'prod-cgn',
   IDPAY_MERCHANT: 'prod-idpay-merchant',
+  RTP: 'prod-rtp'
 };
 
 export const TAX_CODES_BY_INSTITUTION_TYPE = {
