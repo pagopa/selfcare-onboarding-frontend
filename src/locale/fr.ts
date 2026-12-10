@@ -48,7 +48,7 @@ export default {
       upload: {
         product: {
           title: 'Télécharger l’accord signé',
-          description: "Une fois l'accord signé, suivez les instructions pour l'envoyer et compléter <1 /> l'adhésion au produit choisi. N'oubliez pas de télécharger l'accord <3>dans les 30 jours.</3>"
+          description: "Une fois l'accord signé, suivez les instructions pour l'envoyer et compléter <1 /> l'adhésion au produit choisi. N'oubliez pas de télécharger l'accord <3>dans les {{expirationDays}} jours.</3>"
         },
         attachments: {
           title: "Télécharger l'addendum signé",

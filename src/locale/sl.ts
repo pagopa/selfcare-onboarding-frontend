@@ -48,7 +48,7 @@ export default {
       upload: {
         product: {
           title: 'Naložite podpisano pogodbo',
-          description: 'Ko ste podpisali pogodbo, sledite navodilom za pošiljanje in dokončanje <1 /> naročnine na izbrani produkt. Ne pozabite naložiti pogodbe <3>v 30 dneh.</3>'
+          description: 'Ko ste podpisali pogodbo, sledite navodilom za pošiljanje in dokončanje <1 /> naročnine na izbrani produkt. Ne pozabite naložiti pogodbe <3>v {{expirationDays}} dneh.</3>'
         },
         attachments: {
           title: 'Naložite podpisan addendum',

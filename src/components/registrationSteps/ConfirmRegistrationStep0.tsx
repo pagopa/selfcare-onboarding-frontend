@@ -15,6 +15,7 @@ type Props = {
   fileName?: string;
   translationKeyValue: string;
   productTitle?: string;
+  expirationDays?: number;
   contractUpdate?: boolean;
   setLoading: React.Dispatch<React.SetStateAction<boolean>>;
   forward: () => void;
@@ -24,6 +25,7 @@ export function ConfirmRegistrationStep0({
   fileName,
   translationKeyValue,
   productTitle,
+  expirationDays,
   contractUpdate,
   setLoading,
   forward,
@@ -224,12 +226,13 @@ export function ConfirmRegistrationStep0({
                   <Trans
                     i18nKey={`confirmOnboarding.chooseOption.upload.${translationKeyValue}.description`}
                     components={{ 1: <br />, 3: <strong /> }}
+                    values={{ expirationDays: expirationDays ?? 30 }}
                   >
                     {translationKeyValue === 'user'
                       ? `Una volta firmato il Modulo, segui le istruzioni per inviarlo e completare <1 /> l’aggiunta di uno o più Amministratori.`
                       : translationKeyValue === 'attachments'
                         ? `Una volta firmato digitalmente il documento, caricalo per completare la <1 />sottoscrizione.`
-                        : `Una volta firmato l’accordo, segui le istruzioni per inviarlo e completare <1 /> l’adesione al prodotto scelto. Ricorda di caricare l’accordo <3>entro 30 giorni.</3>`}
+                        : `Una volta firmato l’accordo, segui le istruzioni per inviarlo e completare <1 /> l’adesione al prodotto scelto. Ricorda di caricare l’accordo <3>entro ${expirationDays ?? 30} giorni.</3>`}
                   </Trans>
                 </Typography>
               </Grid>
