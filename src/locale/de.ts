@@ -54,7 +54,7 @@ export default {
         product: {
           title: 'Signierte Vereinbarung laden',
           description:
-            'Nach der Unterzeichnung der Vereinbarung folgen Sie den Anweisungen, um diese einzureichen und die <1 />Anmeldung zum gewählten Produkt abzuschließen. Denken Sie daran, die Vereinbarung <3>innerhalb von 30 Tagen</3> hochzuladen.',
+            'Nach der Unterzeichnung der Vereinbarung folgen Sie den Anweisungen, um diese einzureichen und die <1 />Anmeldung zum gewählten Produkt abzuschließen. Denken Sie daran, die Vereinbarung <3>innerhalb von {{expirationDays}} Tagen</3> hochzuladen.',
         },
         attachments: {
           title: 'Unterzeichnetes Zusatzabkommen hochladen',

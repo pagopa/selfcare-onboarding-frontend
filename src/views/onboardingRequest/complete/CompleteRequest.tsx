@@ -213,6 +213,7 @@ export default function CompleteRequestComponent() {
           fileName: 'Addendum',
           translationKeyValue,
           productTitle: productId2ProductTitle(requestData?.productId ?? ''),
+          expirationDays: requestData?.expirationDays,
           contractUpdate,
           setLoading,
           forward,

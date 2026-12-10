@@ -1441,24 +1441,28 @@ const mockedOnboardingRequestData: Array<OnboardingRequestData> = [
     productId: 'prod-pagopa',
     status: 'COMPLETED',
     expiringDate: '2030-02-31T01:30:00.000-05:00',
+    expirationDays: 30,
   },
   // Already rejected onboarding request not expired
   {
     productId: 'prod-pagopa',
     status: 'REJECTED',
     expiringDate: '2030-02-31T09:30:00.000-08:00',
+    expirationDays: 30,
   },
   // Pending onboarding request not expired
   {
     productId: 'prod-pagopa',
     status: 'PENDING',
     expiringDate: '2030-04-31T01:30:00.000-05:00',
+    expirationDays: 30,
   },
   // Expired onboarding request
   {
     productId: 'prod-pagopa',
     status: 'PENDING',
     expiringDate: '2024-02-31T09:30:00.000-08:00',
+    expirationDays: 30,
   },
 ];
 

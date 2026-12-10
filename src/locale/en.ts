@@ -48,7 +48,7 @@ export default {
       upload: {
         product: {
           title: 'Upload the signed agreement',
-          description: 'Once the agreement is signed, follow the instructions to send it and complete <1 /> the membership to the selected product. Remember to upload the agreement <3>within 30 days.</3>'
+          description: 'Once the agreement is signed, follow the instructions to send it and complete <1 /> the membership to the selected product. Remember to upload the agreement <3>within {{expirationDays}} days.</3>'
         },
         attachments: {
           title: 'Upload the signed addendum',

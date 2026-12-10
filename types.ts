@@ -314,6 +314,7 @@ export type OnboardingRequestData = {
   productId: string;
   status: string;
   expiringDate: string;
+  expirationDays?: number;
 };
 export type FileErrorAttempt = {
   fileName: string;

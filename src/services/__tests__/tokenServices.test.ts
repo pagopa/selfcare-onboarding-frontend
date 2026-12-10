@@ -95,6 +95,7 @@ it('test verifyRequest with outcome toBeCompleted', async () => {
   vi.mocked(OnboardingApi.verifyOnboarding).mockResolvedValue({
     status: 'PENDING',
     expiringDate: new Date(Date.now() + 86_400_000),
+    expirationDays: 30,
   });
 
   await verifyRequest({
@@ -105,6 +106,7 @@ it('test verifyRequest with outcome toBeCompleted', async () => {
   });
 
   expect(setOutcomeContentState).toHaveBeenCalledWith('toBeCompleted');
+  expect(setRequestData).toHaveBeenCalledWith(expect.objectContaining({ expirationDays: 30 }));
 });
 
 it('test verifyRequest with outcome expired', async () => {
