@@ -176,9 +176,6 @@ export function ContractDragAndDrop({
             <Typography variant="body1" fontWeight={600}>
               {getLabel()}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
-              {t('contractUpdate.upload.dragAndDrop.subtitle')}
-            </Typography>
             {maxSizeLabel && (
               <Typography variant="caption" color="text.secondary">
                 {maxSizeLabel} {required && '*'}
