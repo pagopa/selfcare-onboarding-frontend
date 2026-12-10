@@ -3,16 +3,19 @@ import { expect, it, vi } from 'vitest';
 import '../../../locale';
 import { ConfirmRegistrationStep0 } from '../ConfirmRegistrationStep0';
 
-it('renders the agreement upload deadline from expirationDays', () => {
+it.each([
+  [90, 90],
+  [undefined, 30],
+])('renders the agreement upload deadline with expirationDays=%s', (expirationDays, expectedDays) => {
   render(
     <ConfirmRegistrationStep0
       onboardingId="onboarding-1"
       translationKeyValue="product"
-      expirationDays={30}
+      expirationDays={expirationDays}
       setLoading={vi.fn()}
       forward={vi.fn()}
     />
   );
 
-  expect(screen.getByText('entro 30 giorni.')).toBeInTheDocument();
+  expect(screen.getByText(`entro ${expectedDays} giorni.`)).toBeInTheDocument();
 });
