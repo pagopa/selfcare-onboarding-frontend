@@ -40,7 +40,6 @@
     "test:e2e": "cd e2e && set VITE_ENV=development && yarn playwright test --reporter=list",
     "test:e2e:local": "cd e2e && dotenv -e ../.env.development.local -- yarn playwright test --reporter=list",
     "test:e2e:local:full": "dotenv -e .env.development.local -- start-server-and-test start http://localhost:3000 test:e2e:local",
-    "test:e2e:cleanup:ids": "cd e2e && yarn cleanup:ids",
     "lint-autofix": "eslint . --fix",
     "lint": "eslint .",
     "prettify": "prettier --write \"./**/*.{ts,tsx}\"",

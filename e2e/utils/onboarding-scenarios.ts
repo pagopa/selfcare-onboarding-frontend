@@ -1,8 +1,8 @@
 /**
  * Every party+product pair the active specs onboard on DEV.
  *
- * Global setup saves the onboardings these tax codes already have, so that a test can tell the one
- * it creates from them, and checks none of the pairs is already onboarded.
+ * Global setup removes the onboardings of these tax codes before the run: they are reserved for the
+ * tests.
  *
  * Keep it in sync with the specs: add the pair when a test is added or un-fixme'd, drop it when
  * a test is removed or marked fixme.

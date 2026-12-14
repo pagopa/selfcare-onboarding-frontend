@@ -12,7 +12,6 @@
     "node": ">=24"
   },
   "scripts": {
-    "test:e2e": "playwright test",
-    "cleanup:ids": "tsx scripts/cleanup-ids.ts"
+    "test:e2e": "playwright test"
   }
 }

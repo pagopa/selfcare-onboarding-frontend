@@ -1,14 +1,13 @@
 /// <reference types="node" />
 /**
- * Tracks the onboardings the suite creates on DEV, which other people use too:
+ * Tracks the onboardings the suite creates on DEV:
  *
- * 1. global setup saves the ids already on DEV for the suite's tax codes (the baseline);
+ * 1. global setup removes what the suite's tax codes have on DEV, then saves the ids of anything
+ *    that could not be removed (the baseline);
  * 2. a test that submits an onboarding claims it: the only new one for its tax code and product,
  *    saved in the ledger;
  * 3. after each test (fixtures.ts) and at the end of the run (global teardown) the onboardings in
  *    the ledger are removed.
- *
- * Onboardings that are not in the ledger are never removed.
  */
 import fs from 'fs';
 import path from 'path';
@@ -56,12 +55,55 @@ const pollUntil = async <T>(
   return value;
 };
 
+/**
+ * Global setup: removes every onboarding the suite's tax codes have on DEV, so that each run
+ * starts clean - these parties are reserved for the tests. COMPLETED ones are deleted, the others
+ * cancelled. What cannot be removed is logged, and stays in the baseline.
+ */
+export const cleanSuiteParties = async () => {
+  for (const taxCode of suiteTaxCodes()) {
+    // The API lists at most 20 per status: removing them uncovers the next ones
+    const attempted = new Set<string>();
+    let todo = await listOnboardings(taxCode);
+    while (todo.length > 0) {
+      for (const onboarding of todo) {
+        attempted.add(onboarding.id);
+        await removeOrLog(onboarding);
+      }
+      todo = (await listOnboardings(taxCode)).filter((onboarding) => !attempted.has(onboarding.id));
+    }
+  }
+};
+
+const removeOrLog = async (onboarding: Onboarding) => {
+  if (onboarding.status === 'REQUEST') {
+    return; // the backend may still move it on, overwriting a cancellation: left in the baseline
+  }
+  try {
+    if (onboarding.status === 'COMPLETED') {
+      await deleteOnboarding(onboarding.id);
+    } else {
+      await cancelOnboarding(onboarding.id);
+    }
+    console.log(
+      `GLOBAL SETUP: removed ${onboarding.status} ${onboarding.id} (${onboarding.taxCode})`
+    );
+  } catch (error) {
+    const message = (error as Error).message;
+    if (message.startsWith('[E2E ACCESS]')) {
+      throw error;
+    }
+    console.error(`GLOBAL SETUP: cannot remove ${onboarding.id}: ${message}`);
+  }
+};
+
+const suiteTaxCodes = () => [...new Set(SUITE_SCENARIOS.map((scenario) => scenario.taxCode))];
+
 /** Global setup: saves what is on DEV before the run, starts an empty ledger, returns it all. */
 export const saveBaseline = async (): Promise<Array<Onboarding>> => {
-  const taxCodes = [...new Set(SUITE_SCENARIOS.map((scenario) => scenario.taxCode))];
   const baseline: Baseline = {};
   const existing: Array<Onboarding> = [];
-  for (const taxCode of taxCodes) {
+  for (const taxCode of suiteTaxCodes()) {
     const onboardings = await listOnboardings(taxCode);
     baseline[taxCode] = onboardings.map((onboarding) => onboarding.id);
     existing.push(...onboardings);

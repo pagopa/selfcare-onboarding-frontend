@@ -3,7 +3,7 @@ import { BrowserContext, chromium, Page } from '@playwright/test';
 
 import { apimKey, e2eError, isLocalMode, Onboarding, STORAGE_STATE_FILE } from './api-utils';
 import { SUITE_SCENARIOS } from './onboarding-scenarios';
-import { saveBaseline } from './test-onboardings';
+import { cleanSuiteParties, saveBaseline } from './test-onboardings';
 
 /**
  * Refuses the OneTrust banner instead of accepting it, and checks it took.
@@ -88,26 +88,26 @@ const isSuiteScenario = (onboarding: Onboarding) =>
   );
 
 /**
- * Saves what is on DEV before the run, and stops if a party the suite onboards is already
- * onboarded on that product: DEV would refuse the new onboarding and the test would fail.
+ * Cleans the suite's parties on DEV and saves what is left, then stops if a party is still
+ * onboarded on a product a test onboards: DEV would refuse the new onboarding.
  */
 const preflight = async () => {
-  const existing = await saveBaseline().catch((error: Error) => {
-    throw error.message.startsWith('[E2E')
-      ? error
-      : e2eError('SETUP', `cannot read the onboardings on DEV: ${error.message}`);
-  });
+  const existing = await cleanSuiteParties()
+    .then(saveBaseline)
+    .catch((error: Error) => {
+      throw error.message.startsWith('[E2E')
+        ? error
+        : e2eError('SETUP', `cannot clean the test parties on DEV: ${error.message}`);
+    });
 
-  const alreadyOnboarded = existing.filter(
+  const stillOnboarded = existing.filter(
     (onboarding) => onboarding.status === 'COMPLETED' && isSuiteScenario(onboarding)
   );
-  if (alreadyOnboarded.length > 0) {
+  if (stillOnboarded.length > 0) {
     throw e2eError(
       'SETUP',
-      'already onboarded on DEV, so their tests cannot run:\n  - ' +
-        alreadyOnboarded.map((o) => `${o.taxCode} / ${o.productId}: ${o.id}`).join('\n  - ') +
-        '\nIf they are test leftovers, remove them with `yarn test:e2e:cleanup:ids <id> ...` ' +
-        '(see e2e/README.md).'
+      'could not delete these onboardings, so their tests cannot run:\n  - ' +
+        stillOnboarded.map((o) => `${o.taxCode} / ${o.productId}: ${o.id}`).join('\n  - ')
     );
   }
   console.log('GLOBAL SETUP: ✅ Preflight passed');
