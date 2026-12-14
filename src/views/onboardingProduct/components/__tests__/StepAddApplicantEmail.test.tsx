@@ -1,6 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import { renderComponentWithProviders } from '../../../../utils/test/test-utils';
+import { renderComponentWithProviders } from '../../../../utils/test/renderWithProviders-test';
 import StepAddApplicantEmail from '../StepAddApplicantEmail';
 
 const user = { uid: 'uid', taxCode: 'TAXCODE', name: 'Mario', surname: 'Rossi', email: '' } as any;

@@ -6,7 +6,7 @@ import { OnboardingControllers } from '../../../../hooks/useOnboardingController
 import { BaseTextFieldPropsFn } from '../../../steps/StepOnboardingFormData';
 import { PRODUCT_IDS } from '../../../../utils/constants';
 import { createFormikMock } from '../../../../utils/test/formikMock';
-import { renderComponentWithProviders } from '../../../../utils/test/test-utils';
+import { renderComponentWithProviders } from '../../../../utils/test/renderWithProviders-test';
 import SupportEmailData from '../SupportEmailData';
 
 const formik = createFormikMock();

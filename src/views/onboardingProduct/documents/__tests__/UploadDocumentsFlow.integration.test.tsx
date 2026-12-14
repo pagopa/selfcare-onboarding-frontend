@@ -5,7 +5,7 @@ import { beforeEach, expect, it, type MockInstance, vi } from 'vitest';
 import * as apiUtils from '../../../../lib/api-utils';
 import { mockedRequiredDocuments } from '../../../../lib/__mocks__/documents';
 import { PRODUCT_IDS } from '../../../../utils/constants';
-import { renderComponentWithProviders } from '../../../../utils/test/test-utils';
+import { renderComponentWithProviders } from '../../../../utils/test/renderWithProviders-test';
 import UploadDocumentsFlow from '../UploadDocumentsFlow';
 
 const ONBOARDING_ID = 'onb-1';

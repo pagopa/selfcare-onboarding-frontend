@@ -1,7 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { RequiredDocument, UploadedDocument } from '../../../../../model/Documents';
-import { renderComponentWithProviders } from '../../../../../utils/test/test-utils';
+import { renderComponentWithProviders } from '../../../../../utils/test/renderWithProviders-test';
 import MultiDocumentCard from '../MultiDocumentCard';
 
 const requiredDocument: RequiredDocument = {

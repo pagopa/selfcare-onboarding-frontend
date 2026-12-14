@@ -14,7 +14,7 @@ import {
   isPublicServiceCompany,
 } from '../../../../utils/institutionTypeUtils';
 import { pickBySearch } from '../../../../utils/test/billingDataResolvers-test';
-import type { Search } from '../../../../utils/test/test-utils';
+import type { Search } from '../../../../utils/test/helpersFunction-test';
 
 export const filterByCategory4Test = (institutionType?: string, productId?: string) => {
   switch (productId) {

@@ -16,13 +16,12 @@ import {
   isPrivateMerchantInstitution,
   isPublicAdministration,
 } from '../../../../utils/institutionTypeUtils';
+import type { Search, Source } from '../../../../utils/test/helpersFunction-test';
 import {
   checkCorrectBodyBillingData,
-  fillInstitutionTypeCheckbox,
   fillUserBillingDataForm,
-  Search,
-  Source,
-} from '../../../../utils/test/test-utils';
+} from '../../../../utils/test/stepBillingData-test';
+import { fillInstitutionTypeCheckbox } from '../../../../utils/test/stepInstitutionType-test';
 import type { FetchWithLogsSpy } from '../../../../utils/test/builders';
 import OnboardingProduct from '../../OnboardingProduct';
 import {

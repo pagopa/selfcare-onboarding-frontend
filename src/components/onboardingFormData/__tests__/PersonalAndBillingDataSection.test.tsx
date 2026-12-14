@@ -8,7 +8,7 @@ import { getLocationFromIstatCode } from '../../../services/geoTaxonomyServices'
 import { getUoInfoFromRecipientCode } from '../../../services/institutionServices';
 import { PRODUCT_IDS } from '../../../utils/constants';
 import { asFormikProps, createFormikMock, FormikMock } from '../../../utils/test/formikMock';
-import { renderComponentWithProviders } from '../../../utils/test/test-utils';
+import { renderComponentWithProviders } from '../../../utils/test/renderWithProviders-test';
 import { BaseTextFieldPropsFn } from '../../steps/StepOnboardingFormData';
 import PersonalAndBillingDataSection from '../PersonalAndBillingDataSection';
 

@@ -6,7 +6,7 @@ import { PartyData } from '../../../types';
 import { SelectionsState } from '../../model/Selection';
 import { PRODUCT_IDS } from '../../utils/constants';
 import { buildProduct } from '../../utils/test/builders';
-import { renderComponentWithProviders } from '../../utils/test/test-utils';
+import { renderComponentWithProviders } from '../../utils/test/renderWithProviders-test';
 import { Autocomplete } from '../autocomplete/Autocomplete';
 // Imported after the component: importing it first triggers the constants/views import cycle
 import { OnboardingApi } from '../../api/OnboardingApiClient';
