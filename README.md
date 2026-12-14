@@ -21,6 +21,19 @@ yarn install
 yarn start
 ```
 
+### Local run with Mockoon
+
+To run the app against local mocked APIs (no DEV backend needed), use two terminals:
+
+```bash
+yarn mock:start     # Mockoon on http://localhost:3001 (reloads on file changes)
+yarn start:mockoon  # Vite with the API URLs from .env.mockoon
+```
+
+Stop both with `Ctrl+C`. Routes live in `mocks/onboarding.json` and can be edited with the
+Mockoon desktop app or by hand. Use synthetic data only. Mockoon is for local development:
+Vitest and Playwright don't use it.
+
 ## Available scripts
 
 | Command | Description |
@@ -34,6 +47,8 @@ yarn start
 | `yarn lint` | Lint TypeScript/TSX files |
 | `yarn lint-autofix` | Lint and auto-fix TypeScript/TSX files |
 | `yarn prettify` | Format all TypeScript/TSX files with Prettier |
+| `yarn mock:start` | Start the Mockoon mock server on port 3001 |
+| `yarn start:mockoon` | Start the dev server against the Mockoon mocks |
 
 ## Stack
 
