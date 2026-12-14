@@ -13,7 +13,6 @@
   },
   "scripts": {
     "test:e2e": "playwright test",
-    "cleanup:cf": "tsx scripts/cleanup-by-cf-and-status.ts",
-    "reset": "tsx scripts/reset-test-onboardings.ts"
+    "cleanup:ids": "tsx scripts/cleanup-ids.ts"
   }
 }
