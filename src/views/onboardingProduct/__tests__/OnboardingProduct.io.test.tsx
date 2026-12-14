@@ -2,13 +2,13 @@ import '@testing-library/jest-dom';
 import { test, vi } from 'vitest';
 import '../../../locale';
 import { PRODUCT_IDS } from '../../../utils/constants';
+import { executeGoHome } from '../../../utils/test/navigation-test';
 import {
-  executeGoHome,
   executeStepAddAdmin,
   executeStepAddApplicantEmailForm,
   executeStepAddManager,
-  verifySubmit,
-} from '../../../utils/test/test-utils';
+} from '../../../utils/test/stepUsers-test';
+import { verifySubmit } from '../../../utils/test/verifySubmit-test';
 import {
   executeStepBillingData,
   executeStepInstitutionType,

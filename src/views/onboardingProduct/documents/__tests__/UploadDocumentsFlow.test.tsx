@@ -1,6 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { beforeEach, expect, it, vi } from 'vitest';
-import { renderComponentWithProviders } from '../../../../utils/test/test-utils';
+import { renderComponentWithProviders } from '../../../../utils/test/renderWithProviders-test';
 import UploadDocumentsFlow from '../UploadDocumentsFlow';
 
 // Stub children/services to drive the orchestration without the full upload UI.

@@ -8,7 +8,7 @@ import { OnboardingFormData } from '../../../../model/OnboardingFormData';
 import { BaseTextFieldPropsFn } from '../../../steps/StepOnboardingFormData';
 import { PRODUCT_IDS } from '../../../../utils/constants';
 import { asFormikProps, createFormikMock } from '../../../../utils/test/formikMock';
-import { renderComponentWithProviders } from '../../../../utils/test/test-utils';
+import { renderComponentWithProviders } from '../../../../utils/test/renderWithProviders-test';
 import VatNumberData from '../VatNumberData';
 
 const formik = createFormikMock({

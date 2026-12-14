@@ -9,8 +9,8 @@ import {
   executeStepAddAdmin,
   executeStepAddApplicantEmailForm,
   executeStepAddManager,
-  verifySubmit,
-} from '../../../utils/test/test-utils';
+} from '../../../utils/test/stepUsers-test';
+import { verifySubmit } from '../../../utils/test/verifySubmit-test';
 import { phaseOutProductResponse, respondWith } from './shared/apiOverrides';
 import {
   executeBack,

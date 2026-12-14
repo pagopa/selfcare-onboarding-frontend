@@ -4,7 +4,7 @@ import { expect, test, vi } from 'vitest';
 import '../../../locale';
 import { PRODUCT_IDS } from '../../../utils/constants';
 import { ENV } from '../../../utils/env';
-import { performLogout } from '../../../utils/test/test-utils';
+import { performLogout } from '../../../utils/test/navigation-test';
 import {
   executeStepInstitutionType,
   executeStepSearchParty,

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { AxiosResponse } from 'axios';
 import { afterAll, beforeAll, beforeEach, expect, it, type MockInstance, vi } from 'vitest';
 import * as apiUtils from '../../../../lib/api-utils';
-import { renderComponentWithProviders } from '../../../../utils/test/test-utils';
+import { renderComponentWithProviders } from '../../../../utils/test/renderWithProviders-test';
 import OnboardingUploadDocuments from '../OnboardingUploadDocuments';
 
 vi.setConfig({ testTimeout: 80000 });

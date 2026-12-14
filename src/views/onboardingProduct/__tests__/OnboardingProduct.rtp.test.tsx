@@ -4,7 +4,7 @@ import { expect, test, vi } from 'vitest';
 import { RtpServiceTypeEnum } from '../../../api/generated/onboarding/RtpServiceType';
 import '../../../locale';
 import { PRODUCT_IDS } from '../../../utils/constants';
-import { executeStepAddAdmin, executeStepAddManager } from '../../../utils/test/test-utils';
+import { executeStepAddAdmin, executeStepAddManager } from '../../../utils/test/stepUsers-test';
 import { renderComponent, waitForSearchFormToSettle } from './shared/stepHelpers';
 import { fetchWithLogsSpy, setupTestHooks } from './shared/testSetup';
 

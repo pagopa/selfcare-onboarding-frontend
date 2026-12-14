@@ -10,7 +10,7 @@ import { MemoryRouter } from 'react-router';
 import OnboardingUser from '../OnboardingUser';
 import { mockPartyRegistry } from '../../../lib/__mocks__/party-registry';
 import { mockedProducts } from '../../../lib/__mocks__/products';
-import { executeStepAddAdmin, executeStepAddManager } from '../../../utils/test/test-utils';
+import { executeStepAddAdmin, executeStepAddManager } from '../../../utils/test/stepUsers-test';
 import { createStore } from '../../../redux/store';
 import { Provider } from 'react-redux';
 import { PRODUCT_IDS } from '../../../utils/constants';

@@ -4,7 +4,7 @@ import { FormikProps } from 'formik';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { OnboardingFormData } from '../../../../model/OnboardingFormData';
 import { mockedGeoTaxonomy } from '../../../../lib/__mocks__/geographic-taxonomies';
-import { renderComponentWithProviders } from '../../../../utils/test/test-utils';
+import { renderComponentWithProviders } from '../../../../utils/test/renderWithProviders-test';
 import GeoTaxonomySection from '../GeoTaxonomySection';
 
 vi.mock('lodash/debounce', () => ({

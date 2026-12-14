@@ -8,7 +8,7 @@ import { BaseTextFieldPropsFn } from '../../../steps/StepOnboardingFormData';
 import { verifyTaxCodeInvoicing } from '../../../../services/billingDataServices';
 import { PRODUCT_IDS } from '../../../../utils/constants';
 import { asFormikProps, createFormikMock } from '../../../../utils/test/formikMock';
-import { renderComponentWithProviders } from '../../../../utils/test/test-utils';
+import { renderComponentWithProviders } from '../../../../utils/test/renderWithProviders-test';
 import InvoiceData from '../InvoiceData';
 
 vi.mock('../../../../services/billingDataServices', () => ({

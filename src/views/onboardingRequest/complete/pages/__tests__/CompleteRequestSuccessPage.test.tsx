@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { PRODUCT_IDS } from '../../../../../utils/constants';
-import { renderComponentWithProviders } from '../../../../../utils/test/test-utils';
+import { renderComponentWithProviders } from '../../../../../utils/test/renderWithProviders-test';
 import CompleteRequestSuccessPage from '../CompleteRequestSuccessPage';
 
 const renderPage = (productId: string) =>

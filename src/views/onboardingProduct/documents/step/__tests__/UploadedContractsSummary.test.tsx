@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { RequiredDocument, UploadedDocument } from '../../../../../model/Documents';
-import { renderComponentWithProviders } from '../../../../../utils/test/test-utils';
+import { renderComponentWithProviders } from '../../../../../utils/test/renderWithProviders-test';
 import UploadedContractsSummary from '../UploadedContractsSummary';
 
 const requiredDocuments: Array<RequiredDocument> = [

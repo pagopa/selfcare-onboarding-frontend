@@ -24,11 +24,11 @@ import { createStore } from '../../../redux/store';
 import { PRODUCT_IDS } from '../../../utils/constants';
 import { ENV } from '../../../utils/env';
 import { isPagoPaInsights } from '../../../utils/institutionTypeUtils';
+import { executeStepAddManager } from '../../../utils/test/stepUsers-test';
 import {
-  executeStepAddManager,
   verifySubmitPostLegalsIoPremium,
   verifySubmitPostLegalsPspDashBoard,
-} from '../../../utils/test/test-utils';
+} from '../../../utils/test/verifySubmitPremium-test';
 import OnboardingPremium from '../OnboardingPremium';
 
 vi.setConfig({ testTimeout: 80000 });
