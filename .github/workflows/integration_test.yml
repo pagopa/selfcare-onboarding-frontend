@@ -8,7 +8,16 @@ permissions:
 on:
   workflow_dispatch:
   pull_request:
-    types: [opened, edited, synchronize, reopened, ready_for_review]
+    # No `edited`: a title or description change does not change the code under test, and it used
+    # to start a second run right next to the `opened` one
+    types: [opened, synchronize, reopened, ready_for_review]
+
+# Every run onboards the same parties on the shared DEV backend: two runs at once would create
+# onboardings neither can claim. Runs from all branches wait in line instead, none is cancelled.
+concurrency:
+  group: selfcare-onboarding-e2e-dev
+  cancel-in-progress: false
+  queue: max
 
 jobs:
   execute_integration_test:
@@ -72,8 +81,22 @@ jobs:
           VITE_URL_API_APIM: ${{ secrets.VITE_URL_API_APIM }}
         run: yarn test:e2e
 
-      # Leftover onboardings are handled by the Playwright global setup before the run, not after:
-      # a run that crashes halfway still leaves the environment usable for the next one.
+      # Each test removes the onboardings it created; global setup stops the run if DEV is not in a
+      # usable state, and global teardown fails it if anything created by the run is left behind.
+      # Failures are prefixed [E2E ACCESS], [E2E SETUP] or [E2E CLEANUP] when they are not about
+      # the product: see e2e/README.md.
+
+      - name: Upload failure screenshots
+        if: steps.run_tests.outcome == 'failure'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: e2e-failures
+          # Not the traces or the HTML report: they record the session token of the test user
+          path: |
+            e2e/test-results/**/*.png
+            e2e/onboarding-ledger.json
+          retention-days: 7
+          if-no-files-found: ignore
 
       - name: Check test results
         if: steps.run_tests.outcome == 'failure'
