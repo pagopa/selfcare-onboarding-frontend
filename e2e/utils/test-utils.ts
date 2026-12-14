@@ -1,12 +1,8 @@
-/* eslint-disable functional/no-let */
 import path from 'path';
 import { Page, expect } from '@playwright/test';
 
-import { getOnboardingIdByTaxCode, isLocalMode } from './api-utils';
-
-// eslint-disable-next-line functional/no-let
-// let copiedText: string;
-// eslint-disable-next-line functional/no-let
+import { isLocalMode } from './api-utils';
+import { claimOnboarding, markContractUploaded } from './test-onboardings';
 
 export const BASE_URL_ONBOARDING = isLocalMode
   ? 'http://localhost:3000/onboarding'
@@ -41,7 +37,7 @@ export const PRODUCT_IDS_TEST_E2E = {
   CIBAN: 'prod-ciban',
   CGN: 'prod-cgn',
   IDPAY_MERCHANT: 'prod-idpay-merchant',
-  RTP: 'prod-rtp'
+  RTP: 'prod-rtp',
 };
 
 export const TAX_CODES_BY_INSTITUTION_TYPE = {
@@ -52,17 +48,7 @@ export const TAX_CODES_BY_INSTITUTION_TYPE = {
 };
 
 export type InstitutionType =
-  | 'PA'
-  | 'GSP'
-  | 'SCP'
-  | 'PT'
-  | 'PSP'
-  | 'SA'
-  | 'AS'
-  | 'PRV'
-  | 'PRV_PF'
-  | 'GPU'
-  | 'SCEC';
+  'PA' | 'GSP' | 'SCP' | 'PT' | 'PSP' | 'SA' | 'AS' | 'PRV' | 'PRV_PF' | 'GPU' | 'SCEC';
 
 export const isInteropProductE2E = (productId?: string): boolean =>
   productId === PRODUCT_IDS_TEST_E2E.INTEROP;
@@ -140,11 +126,18 @@ export const isUploadDocumentsGSP_NO_IPA_flow = (
 ): boolean => !!notOnIpa && productId === PRODUCT_IDS_TEST_E2E.PAGOPA && institutionType === 'GSP';
 
 export const stepInstitutionType = async (page: Page, institutionType: string) => {
-  await page.waitForTimeout(1000);
   await page.getByRole('radio', { name: institutionType }).click();
-  await page.getByRole('button', { name: 'Continua' }).waitFor({ timeout: 1000 });
   await page.getByRole('button', { name: 'Continua' }).click();
 };
+
+/**
+ * Waits for the party search to answer. The results list is always in the page, but its items only
+ * render once the API call is over (see AsyncAutocompleteResults*), so this replaces a fixed pause.
+ */
+const waitForPartyResults = async (page: Page) =>
+  expect(
+    page.getByRole('list', { name: 'Enti trovati' }).getByRole('listitem').first()
+  ).toBeVisible();
 
 export const stepSelectParty = async (
   page: Page,
@@ -160,14 +153,7 @@ export const stepSelectParty = async (
       : 'Istituto di Formazione Professionale Sandro Pertini Servizi alla Persona e del Legno'
   );
 
-  await page.waitForTimeout(1000);
-  await page.waitForSelector(
-    `.MuiBox-root:nth-child(${isSendProductE2E(productId) || (isIoProductE2E(productId) && aggregator) ? 2 : 1}) > .MuiBox-root > .MuiBox-root`,
-    {
-      state: 'visible',
-      timeout: 5000,
-    }
-  );
+  await waitForPartyResults(page);
   await page.click(
     `.MuiBox-root:nth-child(${isSendProductE2E(productId) || (isIoProductE2E(productId) && aggregator) ? 2 : 1}) > .MuiBox-root > .MuiBox-root`
   );
@@ -191,23 +177,20 @@ export const stepSelectPartyByCF = async (
   await page.getByTestId('party-type-select').click();
   await page.click('[data-testid="taxCode"]');
   await page.click('#Parties');
-  await page.fill('#Parties', cfParty, { timeout: 5000 });
+  await page.fill('#Parties', cfParty);
 
   if (isPrivateMerchantInstitution) {
     const businessTaxIdSelector = `[businesstaxid="${cfParty}"]`;
     await page.waitForSelector(businessTaxIdSelector, { state: 'visible', timeout: 10000 });
     await page.click(`${businessTaxIdSelector} [role="button"]`);
   } else {
-    // Wait for autocomplete results to appear
-    await page.waitForTimeout(1000);
-    await page.waitForSelector('.MuiBox-root:nth-child(1) > .MuiBox-root > .MuiBox-root', {
-      state: 'visible',
-      timeout: 5000,
-    });
+    await waitForPartyResults(page);
     await page.click('.MuiBox-root:nth-child(1) > .MuiBox-root > .MuiBox-root');
   }
 
   if (isAggregator) {
+    // The selected party card shows its name in a tooltip while hovered, covering the checkbox
+    await page.mouse.move(0, 0);
     await page.click('[name="aggregator-party"]');
     await page.click('[aria-label="Continua"]');
     await page.getByRole('button', { name: 'Continua' }).click();
@@ -310,10 +293,7 @@ export const stepFormData = async (
           : 'UFBM8M'
         : isIoSignProductE2E(product)
           ? 'UF0IGB'
-          : 'UFOR71',
-      {
-        timeout: 2000,
-      }
+          : 'UFOR71'
     );
   } else if (
     (!isFromIpa && !isTechPartner(actualInstitutionType as InstitutionType)) ||
@@ -327,7 +307,7 @@ export const stepFormData = async (
 
   if (isFromIpa && isIoSignProductE2E(product)) {
     await page.click('#supportEmail');
-    await page.fill('#supportEmail', 'test@test.it', { timeout: 500 });
+    await page.fill('#supportEmail', 'test@test.it');
   }
 
   // SCP on interop now asks for REA and share capital too, like AS does
@@ -399,7 +379,6 @@ export const stepFormData = async (
     await page.getByRole('radio', { name: 'Nazionale' }).click();
   }
 
-  await page.getByRole('button', { name: 'Continua' }).waitFor({ timeout: 5000 });
   await page.getByRole('button', { name: 'Continua' }).click();
 
   // isVisible() does not wait, so it used to miss the dialog whenever it rendered a beat late
@@ -454,17 +433,11 @@ export const stepAddManager = async (page: Page, product?: string) => {
     await page.getByTestId('authUserSwitch-test').click();
   } else {
     await page.click('#manager-initial-name');
-    await page.fill('#manager-initial-name', 'Sigmund', {
-      timeout: 1000,
-    });
+    await page.fill('#manager-initial-name', 'Sigmund');
     await page.getByRole('textbox', { name: 'Cognome' }).click();
-    await page.fill('#manager-initial-surname', 'Freud', {
-      timeout: 1000,
-    });
+    await page.fill('#manager-initial-surname', 'Freud');
     await page.getByRole('textbox', { name: 'Codice Fiscale' }).click();
-    await page.fill('#manager-initial-taxCode', 'FRDSMN80A01F205Z', {
-      timeout: 1000,
-    });
+    await page.fill('#manager-initial-taxCode', 'FRDSMN80A01F205Z');
   }
   await page.getByRole('textbox', { name: 'Email Istituzionale' }).click();
   // On CED both switches put the logged user in both roles, and the same person with two different
@@ -472,8 +445,7 @@ export const stepAddManager = async (page: Page, product?: string) => {
   // reuse the address stepAddAdmin fills in.
   await page.fill(
     '#manager-initial-email',
-    isCedProductE2E(product) ? AUTH_USER_EMAIL : 's.freud@test.it',
-    { timeout: 1000 }
+    isCedProductE2E(product) ? AUTH_USER_EMAIL : 's.freud@test.it'
   );
   await page.click('[aria-label="Continua"]');
 };
@@ -496,34 +468,22 @@ export const stepAddAdmin = async (page: Page, options: StepAddAdminOptions = {}
 
   if (isDelegateOtherThanLoggedUser) {
     await page.click('#delegate-initial-name');
-    await page.fill('#delegate-initial-name', 'Mattia', {
-      timeout: 1000,
-    });
+    await page.fill('#delegate-initial-name', 'Mattia');
 
     await page.getByRole('textbox', { name: 'Cognome' }).click();
-    await page.fill('#delegate-initial-surname', 'Sisti', {
-      timeout: 1000,
-    });
+    await page.fill('#delegate-initial-surname', 'Sisti');
     await page.getByRole('textbox', { name: 'Codice Fiscale' }).click();
-    await page.fill('#delegate-initial-taxCode', 'SSTMTT76C23F205T', {
-      timeout: 1000,
-    });
+    await page.fill('#delegate-initial-taxCode', 'SSTMTT76C23F205T');
     await page.getByRole('textbox', { name: 'Email Istituzionale' }).click();
-    await page.fill('#delegate-initial-email', 'm.sisti@test.it', {
-      timeout: 1000,
-    });
+    await page.fill('#delegate-initial-email', 'm.sisti@test.it');
     await page.click('[aria-label="Continua"]');
   } else {
     await page.getByLabel('Aggiungi me come Amministratore').click();
 
     await page.getByRole('textbox', { name: 'Email Istituzionale' }).click();
-    await page.fill('#delegate-initial-email', AUTH_USER_EMAIL, {
-      timeout: 500,
-    });
+    await page.fill('#delegate-initial-email', AUTH_USER_EMAIL);
 
-    await page.waitForSelector('[aria-label="Continua"]:not([disabled])', {
-      timeout: 2000,
-    });
+    await page.waitForSelector('[aria-label="Continua"]:not([disabled])');
 
     await page.click('[aria-label="Continua"]');
   }
@@ -562,25 +522,11 @@ export const stepAddAdmin = async (page: Page, options: StepAddAdminOptions = {}
 export const stepUploadAggregatorCsv = async (page: Page, title: string, fileCsv: string) => {
   await expect(page.getByText(title)).toBeInViewport();
 
-  await page.waitForSelector('#file-uploader', {
-    state: 'attached',
-    timeout: 10000,
-  });
-
-  await page.waitForTimeout(500);
-
-  const fileInput = page.locator('#file-uploader');
-  await expect(fileInput).toBeAttached();
-
   await page.setInputFiles('#file-uploader', fileCsv);
 
-  await page.waitForTimeout(1000);
-
+  // Stays disabled until the CSV is accepted, so this waits for the upload instead of a pause
   const continueButton = page.locator('[aria-label="Continua"]');
-  await continueButton.waitFor({ state: 'visible' });
-
   await expect(continueButton).toBeEnabled();
-
   await continueButton.click();
 
   await expect(page.getByText('Richiesta di adesione inviata')).toBeInViewport({
@@ -606,6 +552,14 @@ export const redirectToApprove = async (page: Page, onboardingId: string) => {
   });
 };
 
+/**
+ * For flows that end on "Richiesta di adesione inviata", with no contract to upload: claims the
+ * onboarding they submitted, so that it is removed after the test.
+ */
+export const stepClaimSubmittedOnboarding = async (taxCode: string, productId: string) => {
+  await claimOnboarding(taxCode, productId);
+};
+
 export const stepCompleteOnboarding = async (
   page: Page,
   taxCode: string,
@@ -614,81 +568,44 @@ export const stepCompleteOnboarding = async (
   institutionType?: InstitutionType,
   notOnIpa?: boolean
 ) => {
-  /* const requiresApproval =
-    isPagoPaProductE2E(productId) &&
-    (isPrivateInstitutionE2E(institutionType as InstitutionType) ||
-      isGpuInstitutionE2E(institutionType as InstitutionType) ||
-      isPaymentServiceProviderE2E(institutionType as InstitutionType) ||
-      isTechPartner(institutionType as InstitutionType)); */
+  // Claimed first, so it is removed even if the rest of the test fails
+  const onboarding = await claimOnboarding(taxCode, productId);
 
-  const onboardingId = await getOnboardingIdByTaxCode(
-    page,
-    taxCode,
-    productId,
-    /* requiresApproval || notOnIpa ? 'TOBEVALIDATED' : */ 'PENDING'
-  );
-
-  // getOnboardingIdByTaxCode throws with the reason if it cannot find it. This used to be
-  // `if (onboardingId.length > 0)`, which turned "not found" into a silent pass.
-
-  /* if (requiresApproval || notOnIpa) {
-    await redirectToApprove(page, onboardingId);
-
-    if (!isTechPartner(institutionType)) {
-      await page.waitForTimeout(2000);
-
-      onboardingId = await getOnboardingIdByTaxCode(page, taxCode, productId, 'PENDING');
-    }
-  } */
-
-  if (!isTechPartner(institutionType) && !notOnIpa) {
-    await page.goto(`${BASE_URL_ONBOARDING}/confirm?jwt=${onboardingId}`, {
-      timeout: 10000,
-    });
-
-    await page.click('[data-testid="DownloadIcon"]', { timeout: 2000 });
-
-    await page.waitForTimeout(2000);
-    await page.click('[data-testid="ArrowForwardIcon"]', { timeout: 2000 });
-
-    const uploadContract = async () => {
-      await page.waitForSelector('#file-uploader', {
-        state: 'attached',
-        timeout: 10000,
-      });
-
-      await page.waitForTimeout(500);
-
-      await page.setInputFiles('#file-uploader', filePdf);
-
-      await page.waitForTimeout(1000);
-
-      await page.getByRole('button', { name: 'Continua' }).click();
-    };
-
-    // CED gets its own wording on the outcome page: outcomeContent.success.product.titleCed
-    const successTitle = page.getByText(
-      isCedProductE2E(productId) ? 'Accordo caricato correttamente' : 'Adesione completata!'
-    );
-    // "Carica di nuovo" is the button on the upload failure page (CompleteRequestFailPage): it
-    // clears the uploaded file and puts the uploader back, so the upload can be retried in place.
-    const uploadAgain = page.getByRole('button', { name: 'Carica di nuovo' });
-
-    await uploadContract();
-
-    // Waiting on either outcome instead of on success alone, so a failed upload is caught as soon
-    // as its page renders rather than after the success assertion has timed out.
-    await successTitle.or(uploadAgain).first().waitFor({ state: 'visible', timeout: 20000 });
-
-    if (await uploadAgain.isVisible()) {
-      await uploadAgain.click();
-      await uploadContract();
-    }
-
-    await expect(successTitle).toBeInViewport({
-      timeout: 20000,
-    });
+  if (isTechPartner(institutionType) || notOnIpa) {
+    return;
   }
+
+  // The confirm page only accepts PENDING (verifyRequest in src/services/tokenServices.ts)
+  expect(onboarding.status, `onboarding ${onboarding.id} needs approving first`).toBe('PENDING');
+
+  await page.goto(`${BASE_URL_ONBOARDING}/confirm?jwt=${onboarding.id}`, {
+    timeout: 10000,
+  });
+
+  // The contract is generated on the fly: wait for the file itself, not for a fixed time
+  const download = page.waitForEvent('download', { timeout: 20000 });
+  await page.click('[data-testid="DownloadIcon"]');
+  await download;
+
+  await page.click('[data-testid="ArrowForwardIcon"]');
+
+  await page.setInputFiles('#file-uploader', filePdf);
+  // FileUploader hides its drop area once it holds a file
+  await expect(page.locator('label[for="file-uploader"]')).toHaveAttribute('aria-hidden', 'true');
+  markContractUploaded(onboarding);
+  await page.getByRole('button', { name: 'Continua' }).click();
+
+  // CED gets its own wording on the outcome page: outcomeContent.success.product.titleCed
+  const successTitle = page.getByText(
+    isCedProductE2E(productId) ? 'Accordo caricato correttamente' : 'Adesione completata!'
+  );
+  // "Carica di nuovo" is on the upload failure page (CompleteRequestFailPage). It used to be
+  // clicked to upload again, which turned a failing upload into a pass: now it fails the test.
+  const uploadFailed = page.getByRole('button', { name: 'Carica di nuovo' });
+
+  await expect(successTitle.or(uploadFailed).first()).toBeVisible({ timeout: 20000 });
+  await expect(uploadFailed, 'the contract upload ended on the failure page').toBeHidden();
+  await expect(successTitle).toBeInViewport();
 };
 
 // The uploader is a react-dropzone box: the visible "carica il file" is a button that opens the
@@ -696,13 +613,10 @@ export const stepCompleteOnboarding = async (
 // stepCompleteOnboarding, which is why the file is set on the input while it is only attached.
 const uploadRequiredDocument = async (page: Page, filePdf: string) => {
   const fileInput = page.locator('input[type="file"]');
-  await fileInput.waitFor({ state: 'attached', timeout: 10000 });
-
-  await page.waitForTimeout(500);
-
   await fileInput.setInputFiles(filePdf);
 
-  await page.waitForTimeout(1000);
+  // DocumentUploader drops its input once it has accepted the file
+  await expect(fileInput).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Continua' }).click();
 };
@@ -730,7 +644,6 @@ export const stepUploadGspNoIpaDocuments = async (page: Page, filePdf: string) =
 
   await page.getByRole('button', { name: 'Continua' }).click();
   await page.getByRole('button', { name: 'Conferma' }).click();
-  
 
   await expect(page.getByText('Richiesta di adesione inviata')).toBeInViewport({
     timeout: 15000,

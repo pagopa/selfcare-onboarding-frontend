@@ -1,5 +1,6 @@
-import { test } from '@playwright/test';
+import { test } from '../utils/fixtures';
 import {
+  stepClaimSubmittedOnboarding,
   BASE_URL_ONBOARDING,
   FILE_MOCK_PDF_CONTRACT,
   PRODUCT_IDS_TEST_E2E,
@@ -47,6 +48,7 @@ test('Test Success onboarding request for product prod-pagopa and institutionTyp
     notOnIpa: true,
   });
   await stepUploadGspNoIpaDocuments(page, FILE_MOCK_PDF_CONTRACT.PA);
+  await stepClaimSubmittedOnboarding('11779933554', PRODUCT_IDS_TEST_E2E.PAGOPA);
 });
 
 test('Test Success onboarding request for product prod-interop and institutionType GSP', async ({

@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test } from '../utils/fixtures';
 import {
   BASE_URL_ONBOARDING,
   stepInstitutionType,

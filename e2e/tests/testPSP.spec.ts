@@ -1,5 +1,6 @@
-import { test } from '@playwright/test';
+import { test } from '../utils/fixtures';
 import {
+  stepClaimSubmittedOnboarding,
   BASE_URL_ONBOARDING,
   FILE_MOCK_PDF_CONTRACT,
   PRODUCT_IDS_TEST_E2E,
@@ -20,6 +21,10 @@ test('Test Success onboarding request for product prod-pagopa and institutionTyp
   await stepFormData(page, 'PSP', undefined, undefined, TAX_CODES_BY_INSTITUTION_TYPE.PSP);
   await stepAddManager(page);
   await stepAddAdmin(page);
+  await stepClaimSubmittedOnboarding(
+    TAX_CODES_BY_INSTITUTION_TYPE.PSP,
+    PRODUCT_IDS_TEST_E2E.PAGOPA
+  );
 });
 
 test('Test Success onboarding request for product prod-rtp and institutionType PSP', async ({

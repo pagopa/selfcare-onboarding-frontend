@@ -1,5 +1,6 @@
-import { test } from '@playwright/test';
+import { test } from '../utils/fixtures';
 import {
+  stepClaimSubmittedOnboarding,
   BASE_URL_ONBOARDING,
   PRODUCT_IDS_TEST_E2E,
   stepAddAdmin,
@@ -7,7 +8,7 @@ import {
   stepAddManager,
   stepFormData,
   stepInstitutionType,
-  TAX_CODES_BY_INSTITUTION_TYPE
+  TAX_CODES_BY_INSTITUTION_TYPE,
 } from '../utils/test-utils';
 
 test('Test Success onboarding request for product prod-pagopa and institutionType GPU', async ({
@@ -25,4 +26,8 @@ test('Test Success onboarding request for product prod-pagopa and institutionTyp
   await stepAdditionalGPUInformation(page);
   await stepAddManager(page);
   await stepAddAdmin(page);
+  await stepClaimSubmittedOnboarding(
+    TAX_CODES_BY_INSTITUTION_TYPE.GPU,
+    PRODUCT_IDS_TEST_E2E.PAGOPA
+  );
 });
