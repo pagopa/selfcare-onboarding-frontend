@@ -69,6 +69,130 @@
             "responseMode": null,
             "streamingMode": null,
             "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000103",
+            "type": "http",
+            "documentation": "searchInstitutionsIpa",
+            "method": "get",
+            "endpoint": "onboarding/v2/institutions/ipa",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000203",
+                    "body": "{\"count\":1,\"items\":[{\"id\":\"c_prova\",\"originId\":\"c_prova\",\"origin\":\"IPA\",\"description\":\"Comune di Prova\",\"taxCode\":\"00000000000\",\"category\":\"L6\",\"digitalAddress\":\"comune.prova@pec.example.it\",\"address\":\"Via di Prova 1\",\"zipCode\":\"00100\",\"istatCode\":\"058091\"}]}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000104",
+            "type": "http",
+            "documentation": "verifyOnboarding (404 = not onboarded)",
+            "method": "head",
+            "endpoint": "onboarding/v1/institutions/onboarding",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000204",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000105",
+            "type": "http",
+            "documentation": "getLocationByCode",
+            "method": "get",
+            "endpoint": "party-registry-proxy/v1/geotaxonomies/:geotaxId",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000205",
+                    "body": "{\"code\":\"058091\",\"desc\":\"ROMA - COMUNE\",\"istat_code\":\"058091\",\"province_id\":\"058\",\"province_abbreviation\":\"RM\",\"region_id\":\"12\",\"country\":\"100\",\"country_abbreviation\":\"IT\",\"enabled\":true}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000106",
+            "type": "http",
+            "documentation": "getPreviousGeotaxonomy",
+            "method": "get",
+            "endpoint": "onboarding/v1/institutions/geographic-taxonomies",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000206",
+                    "body": "[]",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
         }
     ],
     "rootChildren": [
@@ -79,6 +203,22 @@
         {
             "type": "route",
             "uuid": "6f1d2a3b-0000-4000-8000-000000000102"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000103"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000104"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000105"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000106"
         }
     ],
     "proxyMode": false,
