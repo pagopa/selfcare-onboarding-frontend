@@ -193,6 +193,68 @@
             "responseMode": null,
             "streamingMode": null,
             "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000107",
+            "type": "http",
+            "documentation": "userValidate",
+            "method": "post",
+            "endpoint": "onboarding/v1/users/validate",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000207",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 204,
+                    "label": "",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000108",
+            "type": "http",
+            "documentation": "onboardingInstitution (submit)",
+            "method": "post",
+            "endpoint": "onboarding/v2/institutions/onboarding",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000208",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 201,
+                    "label": "",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
         }
     ],
     "rootChildren": [
@@ -219,6 +281,14 @@
         {
             "type": "route",
             "uuid": "6f1d2a3b-0000-4000-8000-000000000106"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000107"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000108"
         }
     ],
     "proxyMode": false,
