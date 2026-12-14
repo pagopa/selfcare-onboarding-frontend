@@ -31,6 +31,7 @@ yarn start
 | `yarn test:coverage` | Run unit tests with coverage report |
 | `yarn test:e2e:local` | Run E2E tests against a running local instance |
 | `yarn test:e2e:local:full` | Start dev server and run E2E tests |
+| `yarn test:e2e:cleanup:ids` | Delete given COMPLETED onboardings from DEV, when the E2E preflight stops on test leftovers (see [e2e/README.md](e2e/README.md)) |
 | `yarn lint` | Lint TypeScript/TSX files |
 | `yarn lint-autofix` | Lint and auto-fix TypeScript/TSX files |
 | `yarn prettify` | Format all TypeScript/TSX files with Prettier |
