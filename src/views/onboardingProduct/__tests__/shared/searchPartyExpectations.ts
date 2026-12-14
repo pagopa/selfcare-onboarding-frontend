@@ -1,5 +1,5 @@
 import { InstitutionType } from '../../../../../types';
-import { mockedCategories } from '../../../../lib/__mocks__/mockApiRequests';
+import { mockedCategories } from '../../../../lib/__mocks__/categories';
 import { PRODUCT_IDS } from '../../../../utils/constants';
 import { ENV } from '../../../../utils/env';
 import {

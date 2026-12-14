@@ -1,11 +1,9 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { InstitutionType } from '../../../types';
-import {
-  mockedPartiesFromInfoCamere,
-  mockedPdndVisuraInfomacere,
-  mockPartyRegistry,
-} from '../../lib/__mocks__/mockApiRequests';
+import { mockedPartiesFromInfoCamere } from '../../lib/__mocks__/parties';
+import { mockedPdndVisuraInfomacere } from '../../lib/__mocks__/documents';
+import { mockPartyRegistry } from '../../lib/__mocks__/party-registry';
 import {
   isCedProduct,
   isContractingAuthority,

@@ -1,5 +1,5 @@
 import { PartyData } from '../../../types';
-import { mockedPspInstitutionsSearch } from '../../lib/__mocks__/mockApiRequests';
+import { mockedPspInstitutionsSearch } from '../../lib/__mocks__/onboarding';
 import { selected2OnboardingData } from '../selected2OnboardingData';
 
 const toParty = (party: Record<string, unknown>) => party as unknown as PartyData;

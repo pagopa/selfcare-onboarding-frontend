@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import { test, vi } from 'vitest';
-import { mockedPdndVisuraInfomacere } from '../../../lib/__mocks__/mockApiRequests';
+import { mockedPdndVisuraInfomacere } from '../../../lib/__mocks__/documents';
 import '../../../locale';
 import { PRODUCT_IDS } from '../../../utils/constants';
 import {

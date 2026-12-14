@@ -1,5 +1,5 @@
 import { cleanup, screen, waitFor } from '@testing-library/react';import { expect, test, vi } from 'vitest';
-import { mockedProducts } from '../../lib/__mocks__/mockApiRequests';
+import { mockedProducts } from '../../lib/__mocks__/products';
 import '../../locale';
 import { PRODUCT_IDS } from '../../utils/constants';
 import { renderComponentWithProviders } from '../../utils/test/test-utils';

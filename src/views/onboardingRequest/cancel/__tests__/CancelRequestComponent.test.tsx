@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MockInstance, afterAll, beforeAll, beforeEach, expect, test, vi } from 'vitest';
 import '../../../../locale';
-import { mockedCategories } from '../../../../lib/__mocks__/mockApiRequests';
+import { mockedCategories } from '../../../../lib/__mocks__/categories';
 import { ENV } from '../../../../utils/env';
 import CancelRequestComponent from '../CancelRequest';
 import CancelRequestPage from '../pages/CancelRequestPage';

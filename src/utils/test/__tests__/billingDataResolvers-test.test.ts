@@ -1,13 +1,12 @@
 import {
   mockedANACParties,
-  mockedAoos,
   mockedInsuranceResource,
   mockedParties,
   mockedPartiesFromInfoCamere,
-  mockedPdndVisuraInfomacere,
-  mockedUos,
-  mockPartyRegistry,
-} from '../../../lib/__mocks__/mockApiRequests';
+} from '../../../lib/__mocks__/parties';
+import { mockedAoos, mockedUos } from '../../../lib/__mocks__/geographic-taxonomies';
+import { mockedPdndVisuraInfomacere } from '../../../lib/__mocks__/documents';
+import { mockPartyRegistry } from '../../../lib/__mocks__/party-registry';
 import {
   type BillingResolverParams,
   resolveBusinessName,

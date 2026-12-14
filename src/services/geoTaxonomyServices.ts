@@ -8,7 +8,7 @@ import { InstitutionLocationData } from '../model/InstitutionLocationData';
 import { formatCity } from '../utils/formatting-utils';
 import { AooData } from '../model/AooData';
 import { UoData } from '../model/UoModel';
-import { mockedCountries } from '../lib/__mocks__/mockApiRequests';
+import { mockedCountries } from '../lib/__mocks__/geographic-taxonomies';
 import { CountryResource } from '../model/CountryResource';
 import { ENV } from '../utils/env';
 import { isMockEnvironment } from '../utils/institutionTypeUtils';

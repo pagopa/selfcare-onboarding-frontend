@@ -9,7 +9,7 @@ import { store } from '../../../redux/store';
 import { PRODUCT_IDS } from '../../../utils/constants';
 import StepOnboardingFormData, { StepBillingDataHistoryState } from '../StepOnboardingFormData';
 import { InstitutionType, PartyData } from '../../../../types';
-import { mockedPspInstitutionsSearch } from '../../../lib/__mocks__/mockApiRequests';
+import { mockedPspInstitutionsSearch } from '../../../lib/__mocks__/onboarding';
 import { selected2OnboardingData } from '../../../utils/selected2OnboardingData';
 import { ENV } from '../../../utils/env';
 
