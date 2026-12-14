@@ -9,3 +9,4 @@ node_modules/
 # holds a live SPID session token
 /storageState.json
 /onboarding-baseline.json
+/onboarding-ledger.json
