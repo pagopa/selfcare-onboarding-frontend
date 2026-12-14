@@ -1,0 +1,35 @@
+{
+    "uuid": "6f1d2a3b-0000-4000-8000-000000000001",
+    "lastMigration": 33,
+    "name": "selfcare-onboarding",
+    "endpointPrefix": "",
+    "latency": 0,
+    "port": 3001,
+    "hostname": "",
+    "folders": [],
+    "routes": [],
+    "rootChildren": [],
+    "proxyMode": false,
+    "proxyHost": "",
+    "proxyRemovePrefix": false,
+    "tlsOptions": {
+        "enabled": false,
+        "type": "CERT",
+        "pfxPath": "",
+        "certPath": "",
+        "keyPath": "",
+        "caPath": "",
+        "passphrase": ""
+    },
+    "cors": true,
+    "headers": [
+        {
+            "key": "Content-Type",
+            "value": "application/json"
+        }
+    ],
+    "proxyReqHeaders": [],
+    "proxyResHeaders": [],
+    "data": [],
+    "callbacks": []
+}
