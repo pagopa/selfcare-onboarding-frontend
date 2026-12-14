@@ -1,12 +1,13 @@
-import { test } from '@playwright/test';
+import { test } from '../utils/fixtures';
 import {
+  stepClaimSubmittedOnboarding,
   BASE_URL_ONBOARDING,
   PRODUCT_IDS_TEST_E2E,
   stepAddAdmin,
   stepAddManager,
   stepFormData,
   stepInstitutionType,
-  stepSelectPartyByCF
+  stepSelectPartyByCF,
 } from '../utils/test-utils';
 
 test('Test Success onboarding request for product prod-interop and institutionType SCP', async ({
@@ -18,4 +19,5 @@ test('Test Success onboarding request for product prod-interop and institutionTy
   await stepFormData(page, PRODUCT_IDS_TEST_E2E.INTEROP, 'SCP');
   await stepAddManager(page);
   await stepAddAdmin(page);
+  await stepClaimSubmittedOnboarding('03907690923', PRODUCT_IDS_TEST_E2E.INTEROP);
 });

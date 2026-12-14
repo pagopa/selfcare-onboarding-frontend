@@ -1,5 +1,6 @@
-import { test } from '@playwright/test';
+import { test } from '../utils/fixtures';
 import {
+  stepClaimSubmittedOnboarding,
   stepAddAdmin,
   stepAddManager,
   stepInstitutionType,
@@ -60,6 +61,10 @@ test('Test Success onboarding request for product prod-pagopa and institutionTyp
   );
   await stepAddManager(page);
   await stepAddAdmin(page);
+  await stepClaimSubmittedOnboarding(
+    TAX_CODES_BY_INSTITUTION_TYPE.PRV,
+    PRODUCT_IDS_TEST_E2E.PAGOPA
+  );
 });
 
 test('Test Success onboarding request for product prod-ced and institutionType PRV', async ({
