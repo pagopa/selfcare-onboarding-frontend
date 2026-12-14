@@ -3,7 +3,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { FormikProps } from 'formik';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { OnboardingFormData } from '../../../../model/OnboardingFormData';
-import { mockedGeoTaxonomy } from '../../../../lib/__mocks__/mockApiRequests';
+import { mockedGeoTaxonomy } from '../../../../lib/__mocks__/geographic-taxonomies';
 import { renderComponentWithProviders } from '../../../../utils/test/test-utils';
 import GeoTaxonomySection from '../GeoTaxonomySection';
 

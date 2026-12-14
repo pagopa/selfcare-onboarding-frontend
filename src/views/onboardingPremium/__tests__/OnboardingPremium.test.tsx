@@ -18,7 +18,7 @@ import {
   vi,
 } from 'vitest';
 import { HeaderContext, UserContext } from '../../../lib/context';
-import { mockedCategories } from '../../../lib/__mocks__/mockApiRequests';
+import { mockedCategories } from '../../../lib/__mocks__/categories';
 import '../../../locale';
 import { createStore } from '../../../redux/store';
 import { PRODUCT_IDS } from '../../../utils/constants';

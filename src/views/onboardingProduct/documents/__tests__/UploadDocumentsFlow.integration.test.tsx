@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { AxiosResponse } from 'axios';
 import { beforeEach, expect, it, type MockInstance, vi } from 'vitest';
 import * as apiUtils from '../../../../lib/api-utils';
-import { mockedRequiredDocuments } from '../../../../lib/__mocks__/mockApiRequests';
+import { mockedRequiredDocuments } from '../../../../lib/__mocks__/documents';
 import { PRODUCT_IDS } from '../../../../utils/constants';
 import { renderComponentWithProviders } from '../../../../utils/test/test-utils';
 import UploadDocumentsFlow from '../UploadDocumentsFlow';

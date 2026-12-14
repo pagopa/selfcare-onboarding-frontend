@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { afterAll, beforeAll, beforeEach, type Mock, type Mocked, vi } from 'vitest';
-import { mockedCategories } from '../../../../lib/__mocks__/mockApiRequests';
+import { mockedCategories } from '../../../../lib/__mocks__/categories';
 import { type FetchWithLogsSpy, mockFetchWithLogs } from '../../../../utils/test/builders';
 
 type MockedLocation = Pick<Location, 'pathname' | 'origin' | 'search' | 'hash'> & {
