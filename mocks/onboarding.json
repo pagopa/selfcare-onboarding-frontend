@@ -7,8 +7,80 @@
     "port": 3001,
     "hostname": "",
     "folders": [],
-    "routes": [],
-    "rootChildren": [],
+    "routes": [
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000101",
+            "type": "http",
+            "documentation": "getProduct",
+            "method": "get",
+            "endpoint": "onboarding/v1/product/:id",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000201",
+                    "body": "{\"id\":\"prod-io\",\"title\":\"IO\",\"status\":\"ACTIVE\"}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000102",
+            "type": "http",
+            "documentation": "getOrigins",
+            "method": "get",
+            "endpoint": "onboarding/v2/product",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000202",
+                    "body": "{\"origins\":[{\"institutionType\":\"PA\",\"origin\":\"IPA\",\"labelKey\":\"pa\"}]}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        }
+    ],
+    "rootChildren": [
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000101"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000102"
+        }
+    ],
     "proxyMode": false,
     "proxyHost": "",
     "proxyRemovePrefix": false,
@@ -26,6 +98,18 @@
         {
             "key": "Content-Type",
             "value": "application/json"
+        },
+        {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+        },
+        {
+            "key": "Access-Control-Allow-Methods",
+            "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+        },
+        {
+            "key": "Access-Control-Allow-Headers",
+            "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
         }
     ],
     "proxyReqHeaders": [],
