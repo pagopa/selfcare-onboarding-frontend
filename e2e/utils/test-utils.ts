@@ -2,7 +2,7 @@ import path from 'path';
 import { Page, expect } from '@playwright/test';
 
 import { isLocalMode } from './api-utils';
-import { claimOnboarding, markContractUploaded, waitForStatus } from './test-onboardings';
+import { claimOnboarding, markContractUploaded } from './test-onboardings';
 
 export const BASE_URL_ONBOARDING = isLocalMode
   ? 'http://localhost:3000/onboarding'
@@ -189,6 +189,8 @@ export const stepSelectPartyByCF = async (
   }
 
   if (isAggregator) {
+    // The selected party card shows its name in a tooltip while hovered, covering the checkbox
+    await page.mouse.move(0, 0);
     await page.click('[name="aggregator-party"]');
     await page.click('[aria-label="Continua"]');
     await page.getByRole('button', { name: 'Continua' }).click();
@@ -604,9 +606,6 @@ export const stepCompleteOnboarding = async (
   await expect(successTitle.or(uploadFailed).first()).toBeVisible({ timeout: 20000 });
   await expect(uploadFailed, 'the contract upload ended on the failure page').toBeHidden();
   await expect(successTitle).toBeInViewport();
-
-  // Completed by the backend a few seconds later: wait for it, or removing it could race it
-  await waitForStatus(onboarding, ['COMPLETED']);
 };
 
 // The uploader is a react-dropzone box: the visible "carica il file" is a button that opens the

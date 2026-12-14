@@ -118,7 +118,7 @@ export const saveBaseline = async (): Promise<Array<Onboarding>> => {
  * submission, PENDING to COMPLETED after the contract upload - and overwrites whatever status it
  * has meanwhile. So the suite waits for that before going on, and before removing it.
  */
-export const waitForStatus = async (
+const waitForStatus = async (
   onboarding: Onboarding,
   expected: Array<string>
 ): Promise<Onboarding> => {

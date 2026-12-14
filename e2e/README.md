@@ -15,11 +15,14 @@ starts by removing their onboardings, so DEV is clean.
 | After each test | Removes the onboardings the test claimed (COMPLETED ones deleted, the others cancelled) and checks they are gone | `utils/fixtures.ts` |
 | Global teardown | Tries again what could not be removed, then fails the run if something is left | `utils/global.teardown.ts` |
 
-The backend updates an onboarding's status by itself a few seconds after the UI is done
-(REQUEST to PENDING after the submission, PENDING to COMPLETED after the contract upload), and
-overwrites a cancellation made meanwhile. So the suite waits for those statuses (`waitForStatus`)
-before going on, and the cleanup of an onboarding whose contract was uploaded waits for COMPLETED
-and deletes it instead of cancelling it.
+The backend updates an onboarding's status by itself after the UI is done (REQUEST to PENDING
+after the submission, PENDING to COMPLETED after the contract upload, which can take minutes or,
+for CED, an approval), and overwrites a cancellation made meanwhile. So a test waits for its
+onboarding to leave REQUEST before going on, and the cleanup of an onboarding whose contract was
+uploaded waits for COMPLETED and deletes it. If it is still PENDING after 90s it is cancelled: the
+backend may complete it later, and the next run's setup deletes it.
+
+The tests check what the UI shows; they do not wait for the backend to complete the onboarding.
 
 All the API calls are in `utils/api-utils.ts`.
 
