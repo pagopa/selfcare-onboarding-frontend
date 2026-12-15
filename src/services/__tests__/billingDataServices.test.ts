@@ -60,6 +60,14 @@ it('test verifyRecipientCodeIsValid does NOT reset recipientCode when DENIED_NO_
   expect(setRecipientCodeStatus).toHaveBeenCalledWith('DENIED_NO_BILLING');
 });
 
+it('test verifyRecipientCodeIsValid treats an empty response (404) as DENIED_NO_ASSOCIATION', async () => {
+  vi.mocked(OnboardingApi.verifyRecipientCode).mockResolvedValue(null as unknown as string);
+
+  await verifyRecipientCodeIsValid('ZZZZZZ', uoSelected, formik, setRecipientCodeStatus, 'orig-1');
+
+  expect(setRecipientCodeStatus).toHaveBeenCalledWith('DENIED_NO_ASSOCIATION');
+});
+
 it('test verifyRecipientCodeIsValid handles error', async () => {
   vi.mocked(OnboardingApi.verifyRecipientCode).mockRejectedValue(new Error('HTTP 500'));
 

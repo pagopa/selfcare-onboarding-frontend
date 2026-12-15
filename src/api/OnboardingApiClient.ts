@@ -94,7 +94,9 @@ export const OnboardingApi = {
     const result = isMockEnvironment()
       ? await ApiClientMocked.verifyRecipientCode(originId, recipientCode)
       : await realApiClient.checkRecipientCodeUsingGET({ originId, recipientCode });
-    return extractResponse(result, 200, onRedirectToLogin, 401, 403, undefined);
+    // null (not undefined, which falls back to the default 404) so that a 404 for an unknown
+    // code throws instead of resolving to null.
+    return extractResponse(result, 200, onRedirectToLogin, 401, 403, null);
   },
   checkManager: async (body: CheckManagerDto): Promise<CheckManagerResponse> => {
     const result = isMockEnvironment()
