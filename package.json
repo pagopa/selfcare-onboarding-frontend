@@ -46,10 +46,13 @@
     "clean:api-onboarding": "rimraf openApi/generated-onboarding src/api/generated/onboarding",
     "generate:api-onboarding": "yarn run clean:api-onboarding && mkdirp openApi/generated-onboarding && api-spec-converter --from=openapi_3 --to=swagger_2 openApi/onboarding-api-docs.json > openApi/generated-onboarding/onboarding-swagger20.json && node openApi/scripts/api-onboarding_fixPreGen.js && node ./node_modules/@pagopa/selfcare-common-frontend/utils/fixSwagger20ArraySchemaDef.js openApi/generated-onboarding/onboarding-swagger20.json && gen-api-models --api-spec openApi/generated-onboarding/onboarding-swagger20.json --out-dir src/api/generated/onboarding --no-strict --request-types --response-decoders --client && node openApi/scripts/api-onboarding_fixPostGen.js",
     "clean:api-party-registry-proxy": "rimraf openApi/generated-party-registry-proxy src/api/generated/party-registry-proxy",
-    "generate:api-party-registry-proxy": "yarn run clean:api-party-registry-proxy && mkdirp openApi/generated-party-registry-proxy && api-spec-converter --from=openapi_3 --to=swagger_2 openApi/party-registry-proxy-api-docs.json > openApi/generated-party-registry-proxy/party-registry-proxy-swagger20.json && node openApi/scripts/api-party-registry-proxy_fixPreGen.js && node ./node_modules/@pagopa/selfcare-common-frontend/utils/fixSwagger20ArraySchemaDef.js openApi/generated-party-registry-proxy/party-registry-proxy-swagger20.json && gen-api-models --api-spec openApi/generated-party-registry-proxy/party-registry-proxy-swagger20.json --out-dir src/api/generated/party-registry-proxy --no-strict --request-types --response-decoders --client && node openApi/scripts/api-party-registry-proxy_fixPostGen.js"
+    "generate:api-party-registry-proxy": "yarn run clean:api-party-registry-proxy && mkdirp openApi/generated-party-registry-proxy && api-spec-converter --from=openapi_3 --to=swagger_2 openApi/party-registry-proxy-api-docs.json > openApi/generated-party-registry-proxy/party-registry-proxy-swagger20.json && node openApi/scripts/api-party-registry-proxy_fixPreGen.js && node ./node_modules/@pagopa/selfcare-common-frontend/utils/fixSwagger20ArraySchemaDef.js openApi/generated-party-registry-proxy/party-registry-proxy-swagger20.json && gen-api-models --api-spec openApi/generated-party-registry-proxy/party-registry-proxy-swagger20.json --out-dir src/api/generated/party-registry-proxy --no-strict --request-types --response-decoders --client && node openApi/scripts/api-party-registry-proxy_fixPostGen.js",
+    "mock:start": "mockoon-cli start --data ./mocks/onboarding.json --watch",
+    "start:mockoon": "dotenv -e .env.mockoon -- vite"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@mockoon/cli": "9.11.0",
     "@pagopa/openapi-codegen-ts": "^14.2.0",
     "@stylistic/eslint-plugin": "^5.10.0",
     "@testing-library/jest-dom": "^6.6.3",
