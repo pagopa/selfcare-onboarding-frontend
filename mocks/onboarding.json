@@ -255,9 +255,44 @@
             "responseMode": null,
             "streamingMode": null,
             "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000109",
+            "type": "http",
+            "documentation": "getTaxonomiesByQuery",
+            "method": "get",
+            "endpoint": "party-registry-proxy/v1/geotaxonomies",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000209",
+                    "body": "[{\"code\":\"058091\",\"desc\":\"ROMA - COMUNE\",\"istat_code\":\"058091\",\"province_id\":\"058\",\"province_abbreviation\":\"RM\",\"region_id\":\"12\",\"country\":\"100\",\"country_abbreviation\":\"IT\",\"enabled\":true}]",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
         }
     ],
     "rootChildren": [
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000109"
+        },
         {
             "type": "route",
             "uuid": "6f1d2a3b-0000-4000-8000-000000000101"
