@@ -34,6 +34,9 @@ Stop both with `Ctrl+C`. Routes live in `mocks/onboarding.json` and can be edite
 Mockoon desktop app or by hand. Use synthetic data only. Mockoon is for local development:
 Vitest and Playwright don't use it.
 
+The data buckets are generated from the unit test mocks in `src/lib/__mocks__`: after changing
+them, run `yarn mock:sync` instead of editing the `data` section by hand.
+
 ## Available scripts
 
 | Command | Description |
@@ -48,6 +51,7 @@ Vitest and Playwright don't use it.
 | `yarn lint-autofix` | Lint and auto-fix TypeScript/TSX files |
 | `yarn prettify` | Format all TypeScript/TSX files with Prettier |
 | `yarn mock:start` | Start the Mockoon mock server on port 3001 |
+| `yarn mock:sync` | Copy the unit test mocks into the Mockoon data buckets |
 | `yarn start:mockoon` | Start the dev server against the Mockoon mocks |
 
 ## Stack

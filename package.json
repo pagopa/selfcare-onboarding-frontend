@@ -48,6 +48,7 @@
     "clean:api-party-registry-proxy": "rimraf openApi/generated-party-registry-proxy src/api/generated/party-registry-proxy",
     "generate:api-party-registry-proxy": "yarn run clean:api-party-registry-proxy && mkdirp openApi/generated-party-registry-proxy && api-spec-converter --from=openapi_3 --to=swagger_2 openApi/party-registry-proxy-api-docs.json > openApi/generated-party-registry-proxy/party-registry-proxy-swagger20.json && node openApi/scripts/api-party-registry-proxy_fixPreGen.js && node ./node_modules/@pagopa/selfcare-common-frontend/utils/fixSwagger20ArraySchemaDef.js openApi/generated-party-registry-proxy/party-registry-proxy-swagger20.json && gen-api-models --api-spec openApi/generated-party-registry-proxy/party-registry-proxy-swagger20.json --out-dir src/api/generated/party-registry-proxy --no-strict --request-types --response-decoders --client && node openApi/scripts/api-party-registry-proxy_fixPostGen.js",
     "mock:start": "mockoon-cli start --data ./mocks/onboarding.json --watch",
+    "mock:sync": "node mocks/scripts/sync-data-buckets.mjs",
     "start:mockoon": "dotenv -e .env.mockoon -- vite"
   },
   "devDependencies": {
