@@ -1736,6 +1736,314 @@
             "responseMode": null,
             "streamingMode": null,
             "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000131",
+            "type": "http",
+            "documentation": "onboardingUsers",
+            "method": "post",
+            "endpoint": "onboarding/v1/users/onboarding",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000231",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 201,
+                    "label": "Created",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000231001",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 400,
+                    "label": "Bad request (prod-io)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "body",
+                            "modifier": "productId",
+                            "value": "prod-io",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000132",
+            "type": "http",
+            "documentation": "getProductsAdmin",
+            "method": "get",
+            "endpoint": "onboarding/v1/products/admin",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000232",
+                    "body": "{{data 'productsAdmin'}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedProducts allowed in the add user flow",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000133",
+            "type": "http",
+            "documentation": "checkManager",
+            "method": "post",
+            "endpoint": "onboarding/v1/users/check-manager",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000233",
+                    "body": "{\"result\":true}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "Is manager",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000134",
+            "type": "http",
+            "documentation": "searchUserId",
+            "method": "post",
+            "endpoint": "onboarding/v1/users/search-user",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000234",
+                    "body": "{\"id\":\"71d1fc35-debf-4763-879e-19329e77ca83\"}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "User id",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000135",
+            "type": "http",
+            "documentation": "getInstitutionsByFilters",
+            "method": "get",
+            "endpoint": "onboarding/v2/institutions",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000235",
+                    "body": "[{{{stringify (find (dataRaw 'onboardedParties') (object taxCode=(queryParam 'taxCode')))}}}]",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedOnboardedParties by taxCode",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000235001",
+                    "body": "[{{{stringify (find (dataRaw 'onboardedParties') (object subunitCode=(queryParam 'subunitCode')))}}}]",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedOnboardedParties by subunitCode",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "query",
+                            "modifier": "subunitCode",
+                            "value": ".+",
+                            "invert": false,
+                            "operator": "regex"
+                        },
+                        {
+                            "target": "templating",
+                            "modifier": "{{#if (find (dataRaw 'onboardedParties') (object subunitCode=(queryParam 'subunitCode')))}}found{{/if}}",
+                            "value": "found",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "AND",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000235002",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "subunitCode not in mockedOnboardedParties",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "query",
+                            "modifier": "subunitCode",
+                            "value": ".+",
+                            "invert": false,
+                            "operator": "regex"
+                        },
+                        {
+                            "target": "templating",
+                            "modifier": "{{#unless (find (dataRaw 'onboardedParties') (object subunitCode=(queryParam 'subunitCode')))}}missing{{/unless}}",
+                            "value": "missing",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "AND",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000235003",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "taxCode not in mockedOnboardedParties",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "templating",
+                            "modifier": "{{#unless (find (dataRaw 'onboardedParties') (object taxCode=(queryParam 'taxCode')))}}missing{{/unless}}",
+                            "value": "missing",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000136",
+            "type": "http",
+            "documentation": "searchInstitution",
+            "method": "get",
+            "endpoint": "onboarding/v1/institutions/search",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000236",
+                    "body": "{{{stringify (object institutions=(filter (dataRaw 'pspInstitutionsSearch') (object taxCode=(queryParam 'taxCode'))))}}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedPspInstitutionsSearch by taxCode",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
         }
     ],
     "rootChildren": [
@@ -1858,6 +2166,30 @@
         {
             "type": "route",
             "uuid": "6f1d2a3b-0000-4000-8000-000000000130"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000131"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000132"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000133"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000134"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000135"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000136"
         }
     ],
     "proxyMode": false,
