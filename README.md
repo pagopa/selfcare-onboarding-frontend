@@ -23,14 +23,15 @@ yarn start
 
 ### Local run with Mockoon
 
-To run the app against local mocked APIs (no DEV backend needed), use two terminals:
+`yarn start` runs the app against local mocked APIs (no DEV backend needed): it starts Mockoon on
+http://localhost:3001 (`yarn mock:start`, reloads on file changes) and Vite with the API URLs
+from `.env.mockoon` (`yarn start:mockoon`). `Ctrl+C` stops both. The two commands can also be
+run in separate terminals.
 
-```bash
-yarn mock:start     # Mockoon on http://localhost:3001 (reloads on file changes)
-yarn start:mockoon  # Vite with the API URLs from .env.mockoon
-```
+`yarn start:in-app-mocks` starts Vite with the old in-app mocks (`VITE_MOCK_API=true` from
+`.env.development.local`): it is kept only for `yarn test:e2e:local:full`.
 
-Stop both with `Ctrl+C`. Routes live in `mocks/onboarding.json` and can be edited with the
+Routes live in `mocks/onboarding.json` and can be edited with the
 Mockoon desktop app or by hand. Use synthetic data only. Mockoon is for local development:
 Vitest and Playwright don't use it.
 
@@ -52,7 +53,8 @@ open, it can overwrite the file with its own copy when it saves.
 
 | Command | Description |
 |---|---|
-| `yarn start` | Start the dev server |
+| `yarn start` | Start Mockoon and the dev server against it |
+| `yarn start:in-app-mocks` | Start the dev server with the in-app mocks (`VITE_MOCK_API=true`) |
 | `yarn build` | Type-check and build for production |
 | `yarn test` | Run unit tests with Vitest |
 | `yarn test:coverage` | Run unit tests with coverage report |
@@ -63,7 +65,7 @@ open, it can overwrite the file with its own copy when it saves.
 | `yarn prettify` | Format all TypeScript/TSX files with Prettier |
 | `yarn mock:start` | Start the Mockoon mock server on port 3001 |
 | `yarn mock:sync` | Copy the unit test mocks into the Mockoon data buckets |
-| `yarn start:mockoon` | Start the dev server against the Mockoon mocks |
+| `yarn start:mockoon` | Start only the dev server against an already running Mockoon |
 
 ## Stack
 

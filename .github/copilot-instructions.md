@@ -4,7 +4,7 @@ SelfCare onboarding flow (PagoPA): React 18 + TypeScript SPA built with Vite, MU
 
 ## Commands
 
-- `yarn start` – dev server
+- `yarn start` – Mockoon (port 3001) + dev server against it; `yarn start:in-app-mocks` – dev server with `VITE_MOCK_API=true` (kept for `test:e2e:local:full`)
 - `yarn build` – runs `generate`, `tsc`, then `vite build`
 - `yarn generate` – regenerates API clients into `src/api/generated/*` from `openApi/*.json` (do not edit generated files; adjust `openApi/scripts/*` fix scripts instead)
 - `yarn test` – Vitest (jsdom); single file: `yarn vitest run src/path/to/file.test.tsx`
@@ -43,7 +43,7 @@ SelfCare onboarding flow (PagoPA): React 18 + TypeScript SPA built with Vite, MU
 
 - Config comes from `.env`, `.env.development.local` and `.env.test.local`, read via `import.meta.env` (typed in `src/vite-env.d.ts`) and exposed through `ENV` in `src/utils/env.ts`. Add new `VITE_*` variables to `vite-env.d.ts` and `.env`.
 - `VITE_MOCK_API=true` enables mock behavior (`isMockEnvironment()`); API mocks for tests are in `src/api/__mocks__` and `src/lib/__mocks__`.
-- Local run against Mockoon: `yarn mock:start` (port 3001, routes in `mocks/onboarding.json`) + `yarn start:mockoon` (`.env.mockoon` overrides API URLs). Keep the `Access-Control-Allow-*` headers in the environment `headers`, because `cors: true` only answers preflights.
+- Local run against Mockoon: `yarn start` runs `yarn mock:start` (port 3001, routes in `mocks/onboarding.json`) and `yarn start:mockoon` (`.env.mockoon` overrides API URLs) together. Mockoon data buckets come from `src/lib/__mocks__` via `yarn mock:sync`. Keep the `Access-Control-Allow-*` headers in the environment `headers`, because `cors: true` only answers preflights.
 - `yarn generate` must be run before type-check/tests; generated clients are gitignored.
 
 ## Conventions

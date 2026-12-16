@@ -31,7 +31,8 @@
     "web-vitals": "^6.2.3"
   },
   "scripts": {
-    "start": "vite",
+    "start": "concurrently --kill-others --names mockoon,vite yarn:mock:start yarn:start:mockoon",
+    "start:in-app-mocks": "vite",
     "build": "yarn run generate && tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
@@ -39,7 +40,7 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "cd e2e && set VITE_ENV=development && yarn playwright test --reporter=list",
     "test:e2e:local": "cd e2e && dotenv -e ../.env.development.local -- yarn playwright test --reporter=list",
-    "test:e2e:local:full": "dotenv -e .env.development.local -- start-server-and-test start http://localhost:3000 test:e2e:local",
+    "test:e2e:local:full": "dotenv -e .env.development.local -- start-server-and-test start:in-app-mocks http://localhost:3000 test:e2e:local",
     "lint-autofix": "eslint . --fix",
     "lint": "eslint .",
     "prettify": "prettier --write \"./**/*.{ts,tsx}\"",
@@ -68,6 +69,7 @@
     "@vitest/coverage-v8": "5.1.0",
     "api-spec-converter": "^2.12.0",
     "baseline-browser-mapping": "^2.9.19",
+    "concurrently": "^9.2.5",
     "cross-env": "^10.1.0",
     "dotenv-cli": "^11.0.0",
     "eslint": "^9.39.5",
