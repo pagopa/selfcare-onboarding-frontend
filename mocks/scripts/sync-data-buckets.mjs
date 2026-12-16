@@ -47,6 +47,27 @@ const pspOnboardingData = {
   54557: onboarding.mockedPspOnboardingData[1],
 };
 
+// Same products as addUserFlowProducts in src/utils/constants.ts (it cannot be loaded here).
+const addUserFlowProductIds = [
+  'prod-interop',
+  'prod-pn',
+  'prod-io',
+  'prod-io-sign',
+  'prod-pagopa',
+  'prod-idpay-merchant',
+];
+
+// validateToken picks the request data by onboardingId: same map here.
+const [approvedRequest, rejectedRequest, pendingRequest, expiredRequest] =
+  onboardingRequests.mockedOnboardingRequestData;
+const onboardingRequestsById = {
+  expired: expiredRequest,
+  alreadyApproved: approvedRequest,
+  alreadyRejected: rejectedRequest,
+  pendingRequest,
+  error: pendingRequest,
+};
+
 const buckets = {
   products: products.mockedProducts,
   origins,
@@ -67,6 +88,12 @@ const buckets = {
   onboardingData,
   pspOnboardingData,
   requiredDocuments: documents.mockedRequiredDocuments,
+  userParties: parties.mockedBaseParties,
+  pspUserParties: parties.mockedBasePspParties,
+  productsAdmin: products.mockedProducts.filter((p) => addUserFlowProductIds.includes(p.id)),
+  onboardedParties: onboarding.mockedOnboardedParties,
+  pspInstitutionsSearch: onboarding.mockedPspInstitutionsSearch.institutions ?? [],
+  onboardingRequests: onboardingRequestsById,
 };
 
 const env = JSON.parse(readFileSync(ENV_FILE, 'utf8'));
