@@ -16,6 +16,9 @@ const products = await load('products.ts');
 const partyRegistry = await load('party-registry.ts');
 const geographicTaxonomies = await load('geographic-taxonomies.ts');
 const onboardingRequests = await load('onboarding-requests.ts');
+const parties = await load('parties.ts');
+const documents = await load('documents.ts');
+const onboarding = await load('onboarding.ts');
 await vite.close();
 
 // getOrigins is a switch on productId in the unit mocks: here it becomes a map by productId.
@@ -24,6 +27,25 @@ const origins = Object.fromEntries(
     .map((product) => [product.id, products.mockInstitutionTypeByProductId(product.id)])
     .filter(([, value]) => value !== undefined)
 );
+
+// getOnboardingData picks the data by institutionId (the last item is the fallback): same map here.
+const [onboardingData0, onboardingData1, onboardingData2, onboardingDataFallback] =
+  onboarding.mockedOnboardingData;
+const onboardingData = {
+  43446: onboardingData0,
+  5454679: onboardingData1,
+  23231: onboardingData2,
+  // Without institutionType, to test the premium fallback on the selected party type.
+  31415: {
+    ...onboardingData0,
+    institution: { ...onboardingData0.institution, institutionType: undefined },
+  },
+  fallback: onboardingDataFallback,
+};
+const pspOnboardingData = {
+  886755: onboarding.mockedPspOnboardingData[0],
+  54557: onboarding.mockedPspOnboardingData[1],
+};
 
 const buckets = {
   products: products.mockedProducts,
@@ -34,6 +56,17 @@ const buckets = {
   recipientCodes: Object.fromEntries(
     onboardingRequests.mockRecipientCodeValidation.map((r) => [r.code, r.value])
   ),
+  uos: geographicTaxonomies.mockedUos,
+  aoos: geographicTaxonomies.mockedAoos,
+  parties: parties.mockedParties,
+  // Infocamere and visura use the same endpoint: their tax codes do not overlap.
+  pdndBusinesses: [...parties.mockedPartiesFromInfoCamere, ...documents.mockedPdndVisuraInfomacere],
+  stations: parties.mockedStationResource,
+  anacParties: parties.mockedANACParties,
+  insuranceCompanies: parties.mockedInsuranceResource,
+  onboardingData,
+  pspOnboardingData,
+  requiredDocuments: documents.mockedRequiredDocuments,
 };
 
 const env = JSON.parse(readFileSync(ENV_FILE, 'utf8'));

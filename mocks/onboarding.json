@@ -798,6 +798,886 @@
             "responseMode": null,
             "streamingMode": null,
             "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000111",
+            "type": "http",
+            "documentation": "getUoInfo",
+            "method": "get",
+            "endpoint": "party-registry-proxy/v1/uo/:codiceUniUo",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000211",
+                    "body": "{{{stringify (find (dataRaw 'uos') (object codiceUniUo=(urlParam 'codiceUniUo')))}}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedUos",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000211001",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "Not in mockedUos",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "templating",
+                            "modifier": "{{#unless (find (dataRaw 'uos') (object codiceUniUo=(urlParam 'codiceUniUo')))}}missing{{/unless}}",
+                            "value": "missing",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000112",
+            "type": "http",
+            "documentation": "getUoList",
+            "method": "get",
+            "endpoint": "party-registry-proxy/v1/uo",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000212",
+                    "body": "{{setVar 'uos' (filter (dataRaw 'uos') (object codiceFiscaleSfe=(queryParam 'taxCodeInvoicing')))}}{{{stringify (object items=@uos count=(len @uos))}}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedUos by codiceFiscaleSfe",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000113",
+            "type": "http",
+            "documentation": "getAooInfo",
+            "method": "get",
+            "endpoint": "party-registry-proxy/v1/aoo/:codiceUniAoo",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000213",
+                    "body": "{{{stringify (find (dataRaw 'aoos') (object codiceUniAoo=(urlParam 'codiceUniAoo')))}}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedAoos",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000213001",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "Not in mockedAoos",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "templating",
+                            "modifier": "{{#unless (find (dataRaw 'aoos') (object codiceUniAoo=(urlParam 'codiceUniAoo')))}}missing{{/unless}}",
+                            "value": "missing",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000114",
+            "type": "http",
+            "documentation": "findInstitution",
+            "method": "get",
+            "endpoint": "party-registry-proxy/v1/institutions/:id",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000214",
+                    "body": "{{{stringify (find (dataRaw 'parties') (object taxCode=(urlParam 'id')))}}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedParties by taxCode",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000214001",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "Not found (00112233445 or not in mockedParties)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "params",
+                            "modifier": "id",
+                            "value": "00112233445",
+                            "invert": false,
+                            "operator": "equals"
+                        },
+                        {
+                            "target": "templating",
+                            "modifier": "{{#unless (find (dataRaw 'parties') (object taxCode=(urlParam 'id')))}}missing{{/unless}}",
+                            "value": "missing",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000115",
+            "type": "http",
+            "documentation": "searchInstitutionIpaByTaxCode",
+            "method": "get",
+            "endpoint": "onboarding/v2/institutions/ipa/:taxCode",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000215",
+                    "body": "{{{stringify (find (dataRaw 'parties') (object taxCode=(urlParam 'taxCode')))}}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedParties by taxCode",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000215001",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "Not found (00112233445 or not in mockedParties)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "params",
+                            "modifier": "taxCode",
+                            "value": "00112233445",
+                            "invert": false,
+                            "operator": "equals"
+                        },
+                        {
+                            "target": "templating",
+                            "modifier": "{{#unless (find (dataRaw 'parties') (object taxCode=(urlParam 'taxCode')))}}missing{{/unless}}",
+                            "value": "missing",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000116",
+            "type": "http",
+            "documentation": "getInfocamereByTaxCode / getVisuraByTaxCode",
+            "method": "get",
+            "endpoint": "party-registry-proxy/v1/infocamere-pdnd/institution/:taxCode",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000216",
+                    "body": "{{{stringify (find (dataRaw 'pdndBusinesses') (object businessTaxId=(urlParam 'taxCode')))}}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedPartiesFromInfoCamere + mockedPdndVisuraInfomacere",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000216001",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "Not in mockedPartiesFromInfoCamere + mockedPdndVisuraInfomacere",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "templating",
+                            "modifier": "{{#unless (find (dataRaw 'pdndBusinesses') (object businessTaxId=(urlParam 'taxCode')))}}missing{{/unless}}",
+                            "value": "missing",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000117",
+            "type": "http",
+            "documentation": "getVisuraByRea",
+            "method": "get",
+            "endpoint": "party-registry-proxy/v1/infocamere-pdnd/institutions/rea/:rea",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000217",
+                    "body": "{{{stringify (find (dataRaw 'pdndBusinesses') (object nRea=(urlParam 'rea')))}}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedPdndVisuraInfomacere",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000217001",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "Not in mockedPdndVisuraInfomacere",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "templating",
+                            "modifier": "{{#unless (find (dataRaw 'pdndBusinesses') (object nRea=(urlParam 'rea')))}}missing{{/unless}}",
+                            "value": "missing",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000118",
+            "type": "http",
+            "documentation": "searchSaParties",
+            "method": "get",
+            "endpoint": "party-registry-proxy/v1/stations",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000218",
+                    "body": "{{data 'stations'}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedStationResource",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000119",
+            "type": "http",
+            "documentation": "getSaPartyByTaxId",
+            "method": "get",
+            "endpoint": "party-registry-proxy/v1/stations/:taxId",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000219",
+                    "body": "{{{stringify (find (dataRaw 'anacParties') (object taxCode=(urlParam 'taxId')))}}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedANACParties",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000219001",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "Not in mockedANACParties",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "templating",
+                            "modifier": "{{#unless (find (dataRaw 'anacParties') (object taxCode=(urlParam 'taxId')))}}missing{{/unless}}",
+                            "value": "missing",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000120",
+            "type": "http",
+            "documentation": "searchInsuranceCompanies",
+            "method": "get",
+            "endpoint": "party-registry-proxy/v1/insurance-companies",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000220",
+                    "body": "{{data 'insuranceCompanies'}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedInsuranceResource",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000121",
+            "type": "http",
+            "documentation": "getInsuranceByTaxId",
+            "method": "get",
+            "endpoint": "party-registry-proxy/v1/insurance-companies/:originId",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000221",
+                    "body": "{{{stringify (find (dataRaw 'insuranceCompanies' 'items') (object originId=(urlParam 'originId')))}}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedInsuranceResource",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000221001",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "Not in mockedInsuranceResource",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "templating",
+                            "modifier": "{{#unless (find (dataRaw 'insuranceCompanies' 'items') (object originId=(urlParam 'originId')))}}missing{{/unless}}",
+                            "value": "missing",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000122",
+            "type": "http",
+            "documentation": "getOnboardingData",
+            "method": "get",
+            "endpoint": "onboarding/v1/institutions/onboarding",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000222",
+                    "body": "{{#if (dataRaw 'onboardingData' (queryParam 'institutionId'))}}{{{stringify (dataRaw 'onboardingData' (queryParam 'institutionId'))}}}{{else}}{{{stringify (dataRaw 'onboardingData' 'fallback')}}}{{/if}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedOnboardingData by institutionId (fallback: last item)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000222001",
+                    "body": "{{{stringify (dataRaw 'pspOnboardingData' (queryParam 'institutionId'))}}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedPspOnboardingData (prod-pagopa)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "query",
+                            "modifier": "productId",
+                            "value": "prod-pagopa",
+                            "invert": false,
+                            "operator": "equals"
+                        },
+                        {
+                            "target": "templating",
+                            "modifier": "{{#if (dataRaw 'pspOnboardingData' (queryParam 'institutionId'))}}found{{/if}}",
+                            "value": "found",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "AND",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000222002",
+                    "body": "{\"detail\":\"Request took too long to complete.\",\"status\":503,\"title\":\"Service Unavailable\"}",
+                    "latency": 0,
+                    "statusCode": 503,
+                    "label": "Generic error",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "query",
+                            "modifier": "institutionId",
+                            "value": "775644",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000123",
+            "type": "http",
+            "documentation": "verifyAggregatesCsv",
+            "method": "post",
+            "endpoint": "onboarding/v2/institutions/onboarding/aggregation/verification",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000223",
+                    "body": "{\"aggregates\":[],\"errors\":[]}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "No errors (mockPartyRegistry first item is 00000000000)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000124",
+            "type": "http",
+            "documentation": "getRequiredDocumentsEnabled",
+            "method": "get",
+            "endpoint": "onboarding/v2/product/:productId/required-documents/enabled",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000224",
+                    "body": "{\"requiredDocumentsEnabled\":true}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "Enabled",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000125",
+            "type": "http",
+            "documentation": "getRequiredDocuments",
+            "method": "get",
+            "endpoint": "onboarding/v2/product/:productId/required-documents",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000225",
+                    "body": "{{data 'requiredDocuments'}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedRequiredDocuments",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000126",
+            "type": "http",
+            "documentation": "uploadAttachment",
+            "method": "post",
+            "endpoint": "onboarding/v2/tokens/:onboardingId/attachment",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000226",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 204,
+                    "label": "Uploaded",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000127",
+            "type": "http",
+            "documentation": "getAttachmentStatus",
+            "method": "get",
+            "endpoint": "onboarding/v2/tokens/:onboardingId/attachment/status",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000227",
+                    "body": "\"\"",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "Status",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000128",
+            "type": "http",
+            "documentation": "triggerOnboarding",
+            "method": "put",
+            "endpoint": "onboarding/v2/institutions/:onboardingId",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000228",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 204,
+                    "label": "Triggered",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000129",
+            "type": "http",
+            "documentation": "getOnboardings",
+            "method": "get",
+            "endpoint": "onboarding/v2/institutions/onboardings",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000229",
+                    "body": "[{\"id\":\"mock-onboarding-id\",\"status\":\"{{queryParam 'status' 'REQUESTING'}}\",\"productId\":\"prod-pagopa\"}]",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "One onboarding with the requested status",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
         }
     ],
     "rootChildren": [
@@ -840,6 +1720,82 @@
         {
             "type": "route",
             "uuid": "6f1d2a3b-0000-4000-8000-000000000110"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000111"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000112"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000113"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000114"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000115"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000116"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000117"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000118"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000119"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000120"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000121"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000122"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000123"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000124"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000125"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000126"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000127"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000128"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000129"
         }
     ],
     "proxyMode": false,
@@ -917,6 +1873,76 @@
             "name": "recipientCodes",
             "documentation": "Generated by yarn mock:sync from src/lib/__mocks__",
             "value": "{\n  \"A1B2C3\": \"ACCEPTED\",\n  \"A2B3C4\": \"ACCEPTED\",\n  \"A3B4C5\": \"ACCEPTED\",\n  \"AABBC1\": \"DENIED_NO_ASSOCIATION\",\n  \"2A3B4C\": \"DENIED_NO_BILLING\"\n}"
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000307",
+            "id": "uos",
+            "name": "uos",
+            "documentation": "Generated by yarn mock:sync from src/lib/__mocks__",
+            "value": "[\n  {\n    \"codiceFiscaleEnte\": \"00000000000\",\n    \"codiceFiscaleSfe\": \"87654321098\",\n    \"codiceIpa\": \"ABCDEF12\",\n    \"codiceUniUo\": \"A1B2C3\",\n    \"codiceUniUoPadre\": \"\",\n    \"denominazioneEnte\": \"denominazione uo test 1\",\n    \"descrizioneUo\": \"Unità operativa 1\",\n    \"id\": \"A1B2C3\",\n    \"mail1\": \"test1@fnofi.it\",\n    \"origin\": \"IPA\",\n    \"cap\": \"54321\",\n    \"codiceCatastaleComune\": \"E789\",\n    \"codiceComuneISTAT\": \"082050\",\n    \"cognomeResponsabile\": \"Bianchi\",\n    \"dataAggiornamento\": \"2020-10-10\",\n    \"dataIstituzione\": \"2017-10-15\",\n    \"indirizzo\": \"Via Venezia 3\",\n    \"tipoMail1\": \"Pec\"\n  },\n  {\n    \"codiceFiscaleEnte\": \"11111111111\",\n    \"codiceFiscaleSfe\": \"75656445456\",\n    \"codiceIpa\": \"ABCDEF12\",\n    \"codiceUniUo\": \"A2B3C4\",\n    \"codiceUniUoPadre\": \"\",\n    \"denominazioneEnte\": \"denominazione uo test 5\",\n    \"descrizioneUo\": \"Unità operativa 5\",\n    \"id\": \"A2B3C4\",\n    \"mail1\": \"test5@fnofi.it\",\n    \"origin\": \"IPA\",\n    \"cap\": \"12345\",\n    \"codiceCatastaleComune\": \"8974\",\n    \"codiceComuneISTAT\": \"082050\",\n    \"cognomeResponsabile\": \"Bianchi\",\n    \"dataAggiornamento\": \"2020-10-10\",\n    \"dataIstituzione\": \"2017-10-15\",\n    \"indirizzo\": \"Via Roma 3\",\n    \"tipoMail1\": \"Pec\"\n  },\n  {\n    \"codiceFiscaleEnte\": \"33445673222\",\n    \"codiceFiscaleSfe\": \"998877665544\",\n    \"codiceIpa\": \"ABCDEF12\",\n    \"codiceUniUo\": \"A3B4C5\",\n    \"codiceUniUoPadre\": \"\",\n    \"denominazioneEnte\": \"denominazione uo test 12\",\n    \"descrizioneUo\": \"Unità operativa 12\",\n    \"id\": \"A3B4C5\",\n    \"mail1\": \"test5@fnofi.it\",\n    \"origin\": \"IPA\",\n    \"cap\": \"12345\",\n    \"codiceCatastaleComune\": \"8974\",\n    \"codiceComuneISTAT\": \"082050\",\n    \"cognomeResponsabile\": \"Bianchi\",\n    \"dataAggiornamento\": \"2020-10-10\",\n    \"dataIstituzione\": \"2017-10-15\",\n    \"indirizzo\": \"Via Roma 3\",\n    \"tipoMail1\": \"Pec\"\n  },\n  {\n    \"codiceFiscaleEnte\": \"12345678901\",\n    \"codiceIpa\": \"GHIJKL34\",\n    \"codiceUniUo\": \"UF9YK8\",\n    \"codiceUniUoPadre\": \"\",\n    \"denominazioneEnte\": \"denominazione uo test 2\",\n    \"descrizioneUo\": \"Unità operativa 2\",\n    \"id\": \"UF9YK8\",\n    \"mail1\": \"test2@fnofi.it\",\n    \"origin\": \"IPA\",\n    \"cap\": \"12345\",\n    \"codiceCatastaleComune\": \"F012\",\n    \"codiceComuneISTAT\": \"082050\",\n    \"cognomeResponsabile\": \"Russo\",\n    \"dataAggiornamento\": \"2020-11-20\",\n    \"dataIstituzione\": \"2017-11-25\",\n    \"indirizzo\": \"Via Firenze 4\",\n    \"tipoMail1\": \"Pec\"\n  },\n  {\n    \"codiceFiscaleEnte\": \"12345678901\",\n    \"codiceIpa\": \"GHIJKL34\",\n    \"codiceUniUo\": \"BRE23D\",\n    \"codiceUniUoPadre\": \"\",\n    \"denominazioneEnte\": \"denominazione uo test 3\",\n    \"descrizioneUo\": \"Unità operativa 3\",\n    \"id\": \"BRE23D\",\n    \"mail1\": \"test2@fnofi.it\",\n    \"origin\": \"IPA\",\n    \"cap\": \"54321\",\n    \"codiceCatastaleComune\": \"F012\",\n    \"codiceComuneISTAT\": \"082050\",\n    \"cognomeResponsabile\": \"Bianchi\",\n    \"dataAggiornamento\": \"2020-11-20\",\n    \"dataIstituzione\": \"2017-11-25\",\n    \"indirizzo\": \"Via Firenze 4\",\n    \"tipoMail1\": \"Pec\"\n  }\n]"
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000308",
+            "id": "aoos",
+            "name": "aoos",
+            "documentation": "Generated by yarn mock:sync from src/lib/__mocks__",
+            "value": "[\n  {\n    \"codAoo\": \"A356E00\",\n    \"codiceFiscaleEnte\": \"92078570527\",\n    \"codiceIpa\": \"03YBQ4C7\",\n    \"codiceUniAoo\": \"A356E00\",\n    \"denominazioneAoo\": \"Denominazione Aoo Test 1\",\n    \"denominazioneEnte\": \"Comune Test 1\",\n    \"id\": \"A356E00\",\n    \"mail1\": \"test@test.it\",\n    \"origin\": \"IPA\",\n    \"cap\": \"53100\",\n    \"codiceCatastaleComune\": \"I726\",\n    \"codiceComuneISTAT\": \"082050\",\n    \"cognomeResponsabile\": \"Bielli\",\n    \"nomeResponsabile\": \"Silvia\",\n    \"dataIstituzione\": \"2023-01-27\",\n    \"indirizzo\": \"Via Nenni 6\",\n    \"mailResponsabile\": \"test@gmail.com\",\n    \"telefonoResponsabile\": \"3357080675\",\n    \"tipoMail1\": \"Pec\"\n  },\n  {\n    \"codAoo\": \"A356E01\",\n    \"codiceFiscaleEnte\": \"98765432109\",\n    \"codiceIpa\": \"GHIJKL34\",\n    \"codiceUniAoo\": \"A356E01\",\n    \"denominazioneAoo\": \"Denominazione Aoo Test 2\",\n    \"denominazioneEnte\": \"Comune Test 2\",\n    \"id\": \"A356E01\",\n    \"mail1\": \"test2@test.it\",\n    \"origin\": \"IPA\",\n    \"cap\": \"54321\",\n    \"codiceCatastaleComune\": \"D456\",\n    \"codiceComuneISTAT\": \"082050\",\n    \"cognomeResponsabile\": \"Verdi\",\n    \"nomeResponsabile\": \"Paola\",\n    \"dataIstituzione\": \"2023-03-20\",\n    \"indirizzo\": \"Via Milano 2\",\n    \"mailResponsabile\": \"test2@gmail.com\",\n    \"telefonoResponsabile\": \"3334445566\",\n    \"tipoMail1\": \"Pec\"\n  }\n]"
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000309",
+            "id": "parties",
+            "name": "parties",
+            "documentation": "Generated by yarn mock:sync from src/lib/__mocks__",
+            "value": "[\n  {\n    \"externalId\": \"33445673222\",\n    \"originId\": \"8576\",\n    \"id\": \"43446\",\n    \"description\": \"Comune di Milano\",\n    \"urlLogo\": \"logo1\",\n    \"address\": \"address1\",\n    \"digitalAddress\": \"a@aa.com\",\n    \"taxCode\": \"33445673222\",\n    \"zipCode\": \"22345\",\n    \"userRole\": \"ADMIN\",\n    \"origin\": \"IPA\",\n    \"istatCode\": \"082050\"\n  },\n  {\n    \"externalId\": \"externalId2\",\n    \"originId\": \"656653\",\n    \"id\": \"23231\",\n    \"description\": \"Comune di Bollate\",\n    \"urlLogo\": \"logo2\",\n    \"address\": \"address2\",\n    \"digitalAddress\": \"a@cd.com\",\n    \"taxCode\": \"11122233345\",\n    \"zipCode\": \"22395\",\n    \"userRole\": \"ADMIN\",\n    \"origin\": \"IPA\",\n    \"istatCode\": \"istat2\"\n  },\n  {\n    \"externalId\": \"externalId3\",\n    \"originId\": \"3232245\",\n    \"id\": \"76767645\",\n    \"description\": \"Comune di Venezia\",\n    \"urlLogo\": \"logo\",\n    \"address\": \"address\",\n    \"digitalAddress\": \"a@aa.com\",\n    \"taxCode\": \"33322268945\",\n    \"zipCode\": \"02102\",\n    \"userRole\": \"ADMIN\",\n    \"origin\": \"IPA\",\n    \"istatCode\": \"istat3\"\n  },\n  {\n    \"externalId\": \"externalId4\",\n    \"originId\": \"4545fg\",\n    \"id\": \"775644\",\n    \"description\": \"Comune di Gessate\",\n    \"urlLogo\": \"logo\",\n    \"address\": \"33445673210\",\n    \"digitalAddress\": \"address4\",\n    \"taxCode\": \"b@bb.com\",\n    \"zipCode\": \"00022\",\n    \"userRole\": \"ADMIN\",\n    \"origin\": \"IPA\",\n    \"istatCode\": \"istat4\"\n  },\n  {\n    \"externalId\": \"33445673211\",\n    \"originId\": \"57677\",\n    \"id\": \"5454679\",\n    \"description\": \"Comune di Udine\",\n    \"urlLogo\": \"logo\",\n    \"address\": \"address5\",\n    \"digitalAddress\": \"b@cc.com\",\n    \"taxCode\": \"33445673211\",\n    \"zipCode\": \"33344\",\n    \"userRole\": \"ADMIN\",\n    \"origin\": \"INFOCAMERE\",\n    \"istatCode\": \"082051\"\n  },\n  {\n    \"externalId\": \"onboarded_externalId\",\n    \"originId\": \"or2325\",\n    \"id\": \"p23412\",\n    \"description\": \"onboarded\",\n    \"urlLogo\": \"logo\",\n    \"address\": \"address\",\n    \"digitalAddress\": \"a@aa.com\",\n    \"taxCode\": \"BBBBBB22B22B234K\",\n    \"zipCode\": \"12125\",\n    \"userRole\": \"ADMIN\",\n    \"origin\": \"IPA\",\n    \"istatCode\": \"istat6\"\n  },\n  {\n    \"externalId\": \"aooId\",\n    \"originId\": \"or2325\",\n    \"id\": \"p4341\",\n    \"description\": \"test Aooo\",\n    \"urlLogo\": \"logo\",\n    \"address\": \"address\",\n    \"digitalAddress\": \"a@aa.com\",\n    \"taxCode\": \"BBBBBB22B22B234K\",\n    \"zipCode\": \"12125\",\n    \"userRole\": \"ADMIN\",\n    \"origin\": \"IPA\",\n    \"istatCode\": \"istat7\"\n  }\n]"
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000310",
+            "id": "pdndBusinesses",
+            "name": "pdndBusinesses",
+            "documentation": "Generated by yarn mock:sync from src/lib/__mocks__",
+            "value": "[\n  {\n    \"businessTaxId\": \"00112233445\",\n    \"businessName\": \"Mocked business 1\",\n    \"legalNature\": \"SP\",\n    \"legalNatureDescription\": \"Società per azioni\",\n    \"cciaa\": \"MO\",\n    \"nRea\": \"123456\",\n    \"businessStatus\": \"Registrata\",\n    \"city\": \"Modena\",\n    \"county\": \"MO\",\n    \"zipCode\": \"44444\",\n    \"address\": \"Via Roma 1\",\n    \"digitalAddress\": \"business@test.pec.com\"\n  },\n  {\n    \"businessTaxId\": \"12345678901\",\n    \"businessName\": \"Rossi Costruzioni S.r.l.\",\n    \"legalNature\": \"SRL\",\n    \"legalNatureDescription\": \"Società a responsabilità limitata\",\n    \"legalForm\": \"SOCIETA' A RESPONSABILITA' LIMITATA\",\n    \"cciaa\": \"MI\",\n    \"businessStatus\": \"Attiva\",\n    \"vatNumber\": \"12345678901\",\n    \"city\": \"Milano\",\n    \"county\": \"Milano\",\n    \"zipCode\": \"20121\",\n    \"address\": \"Via Giuseppe Verdi, 15\",\n    \"digitalAddress\": \"rossi.costruzioni@pec.it\",\n    \"atecoCodes\": [\n      \"47.12.10\"\n    ],\n    \"nRea\": \"MI-123456\"\n  },\n  {\n    \"businessTaxId\": \"98765432109\",\n    \"businessName\": \"Tecnologie Innovative S.p.A.\",\n    \"legalNature\": \"SPA\",\n    \"legalNatureDescription\": \"Società per azioni\",\n    \"legalForm\": \"SOCIETA' PER AZIONI\",\n    \"cciaa\": \"RM\",\n    \"businessStatus\": \"Attiva\",\n    \"vatNumber\": \"98765432109\",\n    \"city\": \"Roma\",\n    \"county\": \"Roma\",\n    \"zipCode\": \"00185\",\n    \"address\": \"Piazza della Repubblica, 32\",\n    \"digitalAddress\": \"info@tecnoinnovative.pec.it\",\n    \"atecoCodes\": [\n      \"62.01.00\"\n    ],\n    \"nRea\": \"RM-234567\"\n  },\n  {\n    \"businessTaxId\": \"11223344556\",\n    \"businessName\": \"Alimentari Freschi di Bianchi Maria\",\n    \"legalNature\": \"II\",\n    \"legalNatureDescription\": \"Impresa individuale\",\n    \"legalForm\": \"IMPRESA INDIVIDUALE\",\n    \"cciaa\": \"TO\",\n    \"businessStatus\": \"Attiva\",\n    \"city\": \"Torino\",\n    \"vatNumber\": \"11223344556\",\n    \"county\": \"Torino\",\n    \"zipCode\": \"10128\",\n    \"address\": \"Corso Francia, 89\",\n    \"digitalAddress\": \"maria.bianchi@alimentari.pec.it\",\n    \"atecoCodes\": [\n      \"47.11.10\"\n    ],\n    \"nRea\": \"TO-345678\"\n  },\n  {\n    \"businessTaxId\": \"55667788990\",\n    \"businessName\": \"Studio Legale Associato Verdi & Partners\",\n    \"legalNature\": \"STP\",\n    \"legalNatureDescription\": \"Società tra professionisti\",\n    \"legalForm\": \"SOCIETA' TRA PROFESSIONISTI\",\n    \"cciaa\": \"FI\",\n    \"businessStatus\": \"Attiva\",\n    \"city\": \"Firenze\",\n    \"vatNumber\": \"55667788990\",\n    \"county\": \"Firenze\",\n    \"zipCode\": \"50123\",\n    \"address\": \"Via dei Calzaiuoli, 7\",\n    \"digitalAddress\": \"segreteria@studiolegaleverdi.pec.it\",\n    \"atecoCodes\": [\n      \"69.10.10\"\n    ],\n    \"nRea\": \"FI-456789\"\n  },\n  {\n    \"businessTaxId\": \"33445566778\",\n    \"businessName\": \"Meccanica Precision S.n.c.\",\n    \"legalNature\": \"SNC\",\n    \"legalNatureDescription\": \"Società in nome collettivo\",\n    \"legalForm\": \"SOCIETA' IN NOME COLLETTIVO\",\n    \"cciaa\": \"BG\",\n    \"businessStatus\": \"Cessata\",\n    \"city\": \"Bergamo\",\n    \"vatNumber\": \"33445566778\",\n    \"county\": \"Bergamo\",\n    \"zipCode\": \"24122\",\n    \"address\": \"Via Alessandro Manzoni, 44\",\n    \"digitalAddress\": \"amministrazione@meccanicaprecision.pec.it\",\n    \"atecoCodes\": [\n      \"25.62.00\"\n    ],\n    \"nRea\": \"BG-567890\"\n  },\n  {\n    \"businessTaxId\": \"LGGLGD80A01B354S\",\n    \"businessName\": \"Pedemontana S.p.A\",\n    \"legalNature\": \"SPA\",\n    \"legalNatureDescription\": \"Società per azione\",\n    \"legalForm\": \"SOCIETA' PER AZIONI\",\n    \"cciaa\": \"MB\",\n    \"businessStatus\": \"Attiva\",\n    \"city\": \"Monza\",\n    \"vatNumber\": \"44556677889\",\n    \"county\": \"Monza\",\n    \"zipCode\": \"20900\",\n    \"address\": \"Via Lecco, 25\",\n    \"digitalAddress\": \"pedemonata@costruzioni.pec.it\",\n    \"atecoCodes\": [\n      \"47.12.10\"\n    ],\n    \"nRea\": \"MB-678910\"\n  },\n  {\n    \"businessTaxId\": \"RSSLCU80A01F205N\",\n    \"businessName\": \"Marst Acciaierie S.p.A.\",\n    \"legalNature\": \"SPA\",\n    \"legalNatureDescription\": \"Società per azione\",\n    \"legalForm\": \"SOCIETA' PER AZIONI\",\n    \"cciaa\": \"BG\",\n    \"businessStatus\": \"Attiva\",\n    \"city\": \"Bergamo\",\n    \"vatNumber\": \"55667788990\",\n    \"county\": \"Bergamo\",\n    \"zipCode\": \"29999\",\n    \"address\": \"Via Maltasini Paolo, 22\",\n    \"digitalAddress\": \"marts@acciai.pec.it\",\n    \"atecoCodes\": [\n      \"43.22.80\"\n    ],\n    \"nRea\": \"BG-299990\"\n  },\n  {\n    \"businessTaxId\": \"FRSMRA70D30G786G\",\n    \"businessName\": \"FORVIAGGI DI FORASTIERO MARIO\",\n    \"cciaa\": \"MT\",\n    \"nRea\": \"203594\",\n    \"vatNumber\": \"01366490777\",\n    \"legalForm\": \"IMPRESA INDIVIDUALE\",\n    \"city\": \"SAN GIORGIO LUCANO\",\n    \"county\": \"MT\",\n    \"zipCode\": \"75027\",\n    \"address\": \"VIA CONFALONIERI, 3\",\n    \"digitalAddress\": \"M.FORASTIERO@PEC.LIBERO.IT\",\n    \"atecoCodes\": [],\n    \"disabledStateInstitution\": \"I\",\n    \"descriptionStateInstitution\": \"Impresa INATTIVA\",\n    \"statusCompanyRI\": \"CANCELLATA\"\n  }\n]"
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000311",
+            "id": "stations",
+            "name": "stations",
+            "documentation": "Generated by yarn mock:sync from src/lib/__mocks__",
+            "value": "{\n  \"count\": 0,\n  \"items\": [\n    {\n      \"anacEnabled\": false,\n      \"anacEngaged\": false,\n      \"description\": \"descriptionAnac1\",\n      \"digitalAddress\": \"email@example.com\",\n      \"id\": \"id2\",\n      \"originId\": \"12345678911\",\n      \"taxCode\": \"12345678911\"\n    },\n    {\n      \"anacEnabled\": false,\n      \"anacEngaged\": false,\n      \"description\": \"descriptionAnac2\",\n      \"digitalAddress\": \"email2@example.com\",\n      \"id\": \"id3\",\n      \"originId\": \"11223344551\",\n      \"taxCode\": \"11223344551\"\n    }\n  ]\n}"
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000312",
+            "id": "anacParties",
+            "name": "anacParties",
+            "documentation": "Generated by yarn mock:sync from src/lib/__mocks__",
+            "value": "[\n  {\n    \"anacEnabled\": false,\n    \"anacEngaged\": false,\n    \"description\": \"descriptionAnac1\",\n    \"digitalAddress\": \"email@example.com\",\n    \"id\": \"id2\",\n    \"originId\": \"12345678911\",\n    \"taxCode\": \"12345678911\"\n  },\n  {\n    \"anacEnabled\": false,\n    \"anacEngaged\": false,\n    \"description\": \"descriptionAnac2\",\n    \"digitalAddress\": \"email2@example.com\",\n    \"id\": \"id3\",\n    \"originId\": \"11223344551\",\n    \"taxCode\": \"11223344551\"\n  }\n]"
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000313",
+            "id": "insuranceCompanies",
+            "name": "insuranceCompanies",
+            "documentation": "Generated by yarn mock:sync from src/lib/__mocks__",
+            "value": "{\n  \"count\": 5,\n  \"items\": [\n    {\n      \"address\": \"addres\",\n      \"description\": \"mocked foreign insurance company 1\",\n      \"digitalAddress\": \"email@example.com\",\n      \"id\": \"12345678911\",\n      \"origin\": \"IVASS\",\n      \"istatCode\": \"233\",\n      \"originId\": \"233DC\",\n      \"registerType\": \"Elenco II -\",\n      \"taxCode\": \"12345678911\",\n      \"workType\": \"string\"\n    },\n    {\n      \"address\": \"addressd\",\n      \"description\": \"mocked foreign insurance company 2\",\n      \"digitalAddress\": \"email@mailtest.com\",\n      \"id\": \"11987654321\",\n      \"origin\": \"IVASS\",\n      \"originId\": \"2323H\",\n      \"istatCode\": \"233\",\n      \"registerType\": \"Elenco II -\",\n      \"taxCode\": \"11987654321\",\n      \"workType\": \"worktype\"\n    },\n    {\n      \"address\": \"addressd54\",\n      \"description\": \"mocked italian insurance company 1\",\n      \"digitalAddress\": \"email@mock.com\",\n      \"id\": \"66557744831\",\n      \"origin\": \"IVASS\",\n      \"originId\": \"232DC\",\n      \"istatCode\": \"233\",\n      \"registerType\": \"Elenco I -\",\n      \"taxCode\": \"66557744831\",\n      \"workType\": \"worktype\"\n    },\n    {\n      \"address\": \"addres\",\n      \"description\": \"mocked italian insurance company 2\",\n      \"digitalAddress\": \"email@example.com\",\n      \"id\": \"11223323\",\n      \"origin\": \"IVASS\",\n      \"istatCode\": \"233\",\n      \"originId\": \"6654D\",\n      \"registerType\": \"Sezione II -\",\n      \"taxCode\": \"\",\n      \"workType\": \"string\"\n    },\n    {\n      \"address\": \"addres\",\n      \"description\": \"mocked italian insurance company without taxcode\",\n      \"digitalAddress\": \"email@example.com\",\n      \"id\": \"11223323\",\n      \"origin\": \"IVASS\",\n      \"istatCode\": \"233\",\n      \"originId\": \"4431B\",\n      \"registerType\": \"Sezione I -\",\n      \"workType\": \"string\"\n    }\n  ]\n}"
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000314",
+            "id": "onboardingData",
+            "name": "onboardingData",
+            "documentation": "Generated by yarn mock:sync from src/lib/__mocks__",
+            "value": "{\n  \"23231\": {\n    \"geographicTaxonomies\": [\n      {\n        \"code\": \"23233\",\n        \"desc\": \"Milano\"\n      }\n    ],\n    \"institution\": {\n      \"id\": \"370c63d8-1b76-4376-a725-4caf2a73822a\",\n      \"billingData\": {\n        \"businessName\": \"Comune di Bollate\",\n        \"registeredOffice\": \"Bollate, Piazza Colonna 370\",\n        \"zipCode\": \"20021\",\n        \"digitalAddress\": \"comune.bollate@pec.it\",\n        \"taxCode\": \"BBBBBB11A11A123K\",\n        \"vatNumber\": \"12345678901\",\n        \"recipientCode\": \"M2UHYR1\",\n        \"geographicTaxonomies\": [\n          {\n            \"code\": \"058091\",\n            \"desc\": \"Firenze - Comune\"\n          }\n        ],\n        \"supportEmail\": \"comune.bollate@pec.it\"\n      },\n      \"city\": \"Bollate\",\n      \"country\": \"IT\",\n      \"county\": \"BO\",\n      \"institutionType\": \"PA\",\n      \"origin\": \"IPA\",\n      \"originId\": \"1\",\n      \"assistanceContacts\": {\n        \"supportEmail\": \"a@a.it\"\n      },\n      \"companyInformations\": {\n        \"businessRegisterPlace\": \"register Place test\",\n        \"rea\": \"RM-123456\",\n        \"shareCapital\": \"123456\"\n      }\n    }\n  },\n  \"31415\": {\n    \"geographicTaxonomies\": [\n      {\n        \"code\": \"23233\",\n        \"desc\": \"Milano\"\n      }\n    ],\n    \"institution\": {\n      \"id\": \"55897f04-bafd-4bc9-b646-0fd027620c1b\",\n      \"billingData\": {\n        \"businessName\": \"Comune di Milano\",\n        \"registeredOffice\": \"Milano, Piazza Colonna 370\",\n        \"zipCode\": \"20021\",\n        \"digitalAddress\": \"comune.milano@pec.it\",\n        \"taxCode\": \"33445673222\",\n        \"vatNumber\": \"33445673221\",\n        \"geographicTaxonomies\": [\n          {\n            \"code\": \"058091\",\n            \"desc\": \"Firenze - Comune\"\n          }\n        ]\n      },\n      \"city\": \"Milano\",\n      \"country\": \"IT\",\n      \"county\": \"MI\",\n      \"origin\": \"IPA\",\n      \"originId\": \"1\"\n    }\n  },\n  \"43446\": {\n    \"geographicTaxonomies\": [\n      {\n        \"code\": \"23233\",\n        \"desc\": \"Milano\"\n      }\n    ],\n    \"institution\": {\n      \"id\": \"55897f04-bafd-4bc9-b646-0fd027620c1b\",\n      \"billingData\": {\n        \"businessName\": \"Comune di Milano\",\n        \"registeredOffice\": \"Milano, Piazza Colonna 370\",\n        \"zipCode\": \"20021\",\n        \"digitalAddress\": \"comune.milano@pec.it\",\n        \"taxCode\": \"33445673222\",\n        \"vatNumber\": \"33445673221\",\n        \"geographicTaxonomies\": [\n          {\n            \"code\": \"058091\",\n            \"desc\": \"Firenze - Comune\"\n          }\n        ]\n      },\n      \"city\": \"Milano\",\n      \"country\": \"IT\",\n      \"county\": \"MI\",\n      \"institutionType\": \"PA\",\n      \"origin\": \"IPA\",\n      \"originId\": \"1\"\n    }\n  },\n  \"5454679\": {\n    \"geographicTaxonomies\": [\n      {\n        \"code\": \"23233\",\n        \"desc\": \"Milano\"\n      }\n    ],\n    \"institution\": {\n      \"id\": \"999c63d8-554d-4376-233s-4caf2a73822a\",\n      \"billingData\": {\n        \"businessName\": \"Comune di Udine\",\n        \"registeredOffice\": \"Udine, Piazza Colonna 370\",\n        \"zipCode\": \"21200\",\n        \"digitalAddress\": \"comune.udine@pectest.it\",\n        \"taxCode\": \"33445673211\",\n        \"vatNumber\": \"33445673211\",\n        \"recipientCode\": \"M2UHYR1\",\n        \"geographicTaxonomies\": [\n          {\n            \"code\": \"058091\",\n            \"desc\": \"Udine - Comune\"\n          }\n        ],\n        \"supportEmail\": \"comune.udine@pec.it\"\n      },\n      \"city\": \"Milano\",\n      \"county\": \"MI\",\n      \"country\": \"IT\",\n      \"institutionType\": \"GSP\",\n      \"origin\": \"IPA\",\n      \"originId\": \"1\",\n      \"assistanceContacts\": {\n        \"supportEmail\": \"supportemail@mockmail.it\"\n      },\n      \"companyInformations\": {\n        \"businessRegisterPlace\": \"register Place test\",\n        \"rea\": \"RM-654321\",\n        \"shareCapital\": \"23456\"\n      }\n    }\n  },\n  \"fallback\": {\n    \"geographicTaxonomies\": [],\n    \"institution\": {\n      \"id\": \"92078570527\",\n      \"billingData\": {\n        \"businessName\": \"Comune di Bollate AOO\",\n        \"registeredOffice\": \"Bollate, Piazza Colonna 370\",\n        \"zipCode\": \"20021\",\n        \"digitalAddress\": \"comune.bollate@pec.it\",\n        \"taxCode\": \"92078570527\",\n        \"vatNumber\": \"92078570523\",\n        \"recipientCode\": \"M2UHYR1\",\n        \"geographicTaxonomies\": [\n          {\n            \"code\": \"058091\",\n            \"desc\": \"Firenze - Comune\"\n          }\n        ],\n        \"supportEmail\": \"comune.bollate@pec.it\"\n      },\n      \"institutionType\": \"PA\",\n      \"city\": \"Bollate\",\n      \"country\": \"IT\",\n      \"county\": \"BO\",\n      \"origin\": \"IPA\",\n      \"originId\": \"1\",\n      \"assistanceContacts\": {\n        \"supportEmail\": \"a@a.it\"\n      },\n      \"companyInformations\": {\n        \"businessRegisterPlace\": \"register Place test\",\n        \"rea\": \"RM-123456\",\n        \"shareCapital\": \"123456\"\n      }\n    }\n  }\n}"
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000315",
+            "id": "pspOnboardingData",
+            "name": "pspOnboardingData",
+            "documentation": "Generated by yarn mock:sync from src/lib/__mocks__",
+            "value": "{\n  \"54557\": {\n    \"institution\": {\n      \"id\": \"b2d5f9c3-7a6b-4f89-9e8d-1f4cfa2b6e42\",\n      \"institutionType\": \"PSP\",\n      \"billingData\": {\n        \"businessName\": \"Banca Popolare di Milano\",\n        \"registeredOffice\": \"Piazza Meda 4\",\n        \"digitalAddress\": \"info@bpm.it\",\n        \"zipCode\": \"20121\",\n        \"taxCode\": \"98765432101\",\n        \"vatNumber\": \"98765432101\",\n        \"recipientCode\": \"Z9X8Y1\",\n        \"publicServices\": false,\n        \"certified\": true,\n        \"geographicTaxonomies\": [\n          {\n            \"code\": \"201001\",\n            \"desc\": \"MILANO - COMUNE\"\n          }\n        ]\n      },\n      \"paymentServiceProvider\": {\n        \"businessRegisterNumber\": \"56789123456\",\n        \"legalRegisterName\": \"BP Milano\",\n        \"legalRegisterNumber\": \"34\",\n        \"abiCode\": \"98765\",\n        \"vatNumberGroup\": true\n      },\n      \"dataProtectionOfficer\": {\n        \"address\": \"Via Manzoni 12\",\n        \"pec\": \"pec@bpm.it\",\n        \"email\": \"dpo@bpm.it\"\n      },\n      \"city\": \"Milano\",\n      \"country\": \"IT\",\n      \"county\": \"MI\",\n      \"origin\": \"SELC\",\n      \"originId\": \"1\",\n      \"companyInformations\": {}\n    },\n    \"geographicTaxonomies\": [\n      {\n        \"code\": \"201001\",\n        \"desc\": \"MILANO - COMUNE\"\n      }\n    ]\n  },\n  \"886755\": {\n    \"institution\": {\n      \"id\": \"e8ea8aed-4c57-4f56-bc4e-7d52519a4c7a\",\n      \"institutionType\": \"PSP\",\n      \"billingData\": {\n        \"businessName\": \"Antico Credito Arcorese\",\n        \"registeredOffice\": \"Via Umberto I\",\n        \"digitalAddress\": \"antico.credito.arcorese@test.it\",\n        \"zipCode\": \"20862\",\n        \"taxCode\": \"25301208621\",\n        \"vatNumber\": \"25301208621\",\n        \"recipientCode\": \"A1B2V3\",\n        \"publicServices\": false,\n        \"certified\": false,\n        \"geographicTaxonomies\": [\n          {\n            \"code\": \"108004\",\n            \"desc\": \"ARCORE - COMUNE\"\n          }\n        ]\n      },\n      \"paymentServiceProvider\": {\n        \"businessRegisterNumber\": \"12345678910\",\n        \"legalRegisterName\": \"N/A\",\n        \"legalRegisterNumber\": \"N/A\",\n        \"abiCode\": \"25301\",\n        \"vatNumberGroup\": false\n      },\n      \"dataProtectionOfficer\": {\n        \"address\": \"N/A\",\n        \"pec\": \"inidirizzo.test.pec@test.it\",\n        \"email\": \"parini@test.it\"\n      },\n      \"city\": \"Arcore\",\n      \"county\": \"MB\",\n      \"country\": \"IT\",\n      \"origin\": \"SELC\",\n      \"originId\": \"1\",\n      \"companyInformations\": {},\n      \"assistanceContacts\": {}\n    },\n    \"geographicTaxonomies\": [\n      {\n        \"code\": \"108004\",\n        \"desc\": \"ARCORE - COMUNE\"\n      }\n    ]\n  }\n}"
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000316",
+            "id": "requiredDocuments",
+            "name": "requiredDocuments",
+            "documentation": "Generated by yarn mock:sync from src/lib/__mocks__",
+            "value": "[\n  {\n    \"id\": \"statuto\",\n    \"name\": \"Statuto Ente\",\n    \"labelKey\": \"statuto\",\n    \"required\": true,\n    \"mimeType\": \"application/pdf\",\n    \"maxDocumentsRequired\": 1,\n    \"storageOrigin\": \"USER\"\n  },\n  {\n    \"id\": \"visura-camerale\",\n    \"name\": \"Visura Camerale\",\n    \"labelKey\": \"visura\",\n    \"required\": true,\n    \"mimeType\": \"application/pdf\",\n    \"maxDocumentsRequired\": 1,\n    \"storageOrigin\": \"USER\"\n  },\n  {\n    \"id\": \"attestazione-gsp\",\n    \"name\": \"Attestazione di gestione del servizio pubblico\",\n    \"labelKey\": \"attestazione-gsp\",\n    \"required\": true,\n    \"mimeType\": \"application/pdf\",\n    \"maxDocumentsRequired\": 3,\n    \"storageOrigin\": \"USER\"\n  }\n]"
         }
     ],
     "callbacks": []
