@@ -15,6 +15,7 @@ const load = (file) => vite.ssrLoadModule(`/src/lib/__mocks__/${file}`);
 const products = await load('products.ts');
 const partyRegistry = await load('party-registry.ts');
 const geographicTaxonomies = await load('geographic-taxonomies.ts');
+const onboardingRequests = await load('onboarding-requests.ts');
 await vite.close();
 
 // getOrigins is a switch on productId in the unit mocks: here it becomes a map by productId.
@@ -30,6 +31,9 @@ const buckets = {
   partyRegistry: partyRegistry.mockPartyRegistry,
   geoTaxonomy: geographicTaxonomies.mockedGeoTaxonomy,
   geotaxonomies: geographicTaxonomies.mockedGeotaxonomies,
+  recipientCodes: Object.fromEntries(
+    onboardingRequests.mockRecipientCodeValidation.map((r) => [r.code, r.value])
+  ),
 };
 
 const env = JSON.parse(readFileSync(ENV_FILE, 'utf8'));

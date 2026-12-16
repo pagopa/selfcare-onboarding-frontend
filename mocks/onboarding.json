@@ -17,10 +17,10 @@
             "responses": [
                 {
                     "uuid": "6f1d2a3b-0000-4000-8000-000000000201",
-                    "body": "{\"id\":\"prod-io\",\"title\":\"IO\",\"status\":\"ACTIVE\"}",
+                    "body": "{{{stringify (find (dataRaw 'products') (object id=(urlParam 'id')))}}}",
                     "latency": 0,
                     "statusCode": 200,
-                    "label": "",
+                    "label": "Product from mockedProducts",
                     "headers": [],
                     "bodyType": "INLINE",
                     "filePath": "",
@@ -31,6 +31,33 @@
                     "disableTemplating": false,
                     "fallbackTo404": false,
                     "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000201001",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "Product not in mockedProducts",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "templating",
+                            "modifier": "{{#unless (find (dataRaw 'products') (object id=(urlParam 'id')))}}missing{{/unless}}",
+                            "value": "missing",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
                     "crudKey": "id",
                     "callbacks": []
                 }
@@ -48,10 +75,10 @@
             "responses": [
                 {
                     "uuid": "6f1d2a3b-0000-4000-8000-000000000202",
-                    "body": "{\"origins\":[{\"institutionType\":\"PA\",\"origin\":\"IPA\",\"labelKey\":\"pa\"}]}",
+                    "body": "{{data 'origins' (queryParam 'productId')}}",
                     "latency": 0,
                     "statusCode": 200,
-                    "label": "",
+                    "label": "Origins by productId",
                     "headers": [],
                     "bodyType": "INLINE",
                     "filePath": "",
@@ -79,10 +106,10 @@
             "responses": [
                 {
                     "uuid": "6f1d2a3b-0000-4000-8000-000000000203",
-                    "body": "{\"count\":1,\"items\":[{\"id\":\"c_prova\",\"originId\":\"c_prova\",\"origin\":\"IPA\",\"description\":\"Comune di Prova\",\"taxCode\":\"00000000000\",\"category\":\"L6\",\"digitalAddress\":\"comune.prova@pec.example.it\",\"address\":\"Via di Prova 1\",\"zipCode\":\"00100\",\"istatCode\":\"058091\"}]}",
+                    "body": "{{data 'partyRegistry'}}",
                     "latency": 0,
                     "statusCode": 200,
-                    "label": "",
+                    "label": "mockPartyRegistry",
                     "headers": [],
                     "bodyType": "INLINE",
                     "filePath": "",
@@ -113,7 +140,7 @@
                     "body": "",
                     "latency": 0,
                     "statusCode": 404,
-                    "label": "",
+                    "label": "Not onboarded",
                     "headers": [],
                     "bodyType": "INLINE",
                     "filePath": "",
@@ -124,6 +151,175 @@
                     "disableTemplating": false,
                     "fallbackTo404": false,
                     "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000204001",
+                    "body": "{\"detail\":\"Request took too long to complete.\",\"status\":503,\"title\":\"Service Unavailable\"}",
+                    "latency": 0,
+                    "statusCode": 503,
+                    "label": "Generic error",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "query",
+                            "modifier": "taxCode",
+                            "value": "^(99999999999|externalId4)$",
+                            "invert": false,
+                            "operator": "regex"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000204002",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 403,
+                    "label": "Not allowed",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "query",
+                            "modifier": "taxCode",
+                            "value": "44444444444",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000204003",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 204,
+                    "label": "Already onboarded",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "query",
+                            "modifier": "taxCode",
+                            "value": "^(onboarded_externalId|22222222222)$",
+                            "invert": false,
+                            "operator": "regex"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000204004",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 204,
+                    "label": "Already onboarded on IO (premium)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "query",
+                            "modifier": "taxCode",
+                            "value": "externalId2",
+                            "invert": false,
+                            "operator": "equals"
+                        },
+                        {
+                            "target": "query",
+                            "modifier": "productId",
+                            "value": "^(prod-io|prod-io-premium)$",
+                            "invert": false,
+                            "operator": "regex"
+                        }
+                    ],
+                    "rulesOperator": "AND",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000204005",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "Not onboarded (explicit tax codes)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "query",
+                            "modifier": "taxCode",
+                            "value": "^(33333333333|externalId3|externalId2)$",
+                            "invert": false,
+                            "operator": "regex"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000204006",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 204,
+                    "label": "AOO/UO already onboarded",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "query",
+                            "modifier": "subunitCode",
+                            "value": "^(A356E01|BRE23D)$",
+                            "invert": false,
+                            "operator": "regex"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
                     "crudKey": "id",
                     "callbacks": []
                 }
@@ -141,10 +337,10 @@
             "responses": [
                 {
                     "uuid": "6f1d2a3b-0000-4000-8000-000000000205",
-                    "body": "{\"code\":\"058091\",\"desc\":\"ROMA - COMUNE\",\"istat_code\":\"058091\",\"province_id\":\"058\",\"province_abbreviation\":\"RM\",\"region_id\":\"12\",\"country\":\"100\",\"country_abbreviation\":\"IT\",\"enabled\":true}",
+                    "body": "{{{stringify (find (dataRaw 'geotaxonomies') (object istat_code=(urlParam 'geotaxId')))}}}",
                     "latency": 0,
                     "statusCode": 200,
-                    "label": "",
+                    "label": "Location from mockedGeotaxonomies",
                     "headers": [],
                     "bodyType": "INLINE",
                     "filePath": "",
@@ -172,10 +368,10 @@
             "responses": [
                 {
                     "uuid": "6f1d2a3b-0000-4000-8000-000000000206",
-                    "body": "[]",
+                    "body": "{{data 'geoTaxonomy'}}",
                     "latency": 0,
                     "statusCode": 200,
-                    "label": "",
+                    "label": "mockedGeoTaxonomy",
                     "headers": [],
                     "bodyType": "INLINE",
                     "filePath": "",
@@ -206,7 +402,7 @@
                     "body": "",
                     "latency": 0,
                     "statusCode": 204,
-                    "label": "",
+                    "label": "Valid user",
                     "headers": [],
                     "bodyType": "INLINE",
                     "filePath": "",
@@ -217,6 +413,142 @@
                     "disableTemplating": false,
                     "fallbackTo404": false,
                     "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000207001",
+                    "body": "{\"detail\":\"there are values that do not match with the certified data\",\"instance\":\"/users/validate\",\"invalidParams\":[{\"name\":\"name\",\"reason\":\"the value does not match with the certified data\"},{\"name\":\"surname\",\"reason\":\"the value does not match with the certified data\"}],\"status\":409,\"title\":\"Conflict\"}",
+                    "latency": 0,
+                    "statusCode": 409,
+                    "label": "Name and surname not certified",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "body",
+                            "modifier": "taxCode",
+                            "value": "^(CRTCTF90B12C123K|CRTCTF91B12C123K|CRTCTF92B12C123K)$",
+                            "invert": false,
+                            "operator": "regex"
+                        },
+                        {
+                            "target": "body",
+                            "modifier": "name",
+                            "value": "CERTIFIED_NAME",
+                            "invert": true,
+                            "operator": "equals"
+                        },
+                        {
+                            "target": "body",
+                            "modifier": "surname",
+                            "value": "CERTIFIED_SURNAME",
+                            "invert": true,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "AND",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000207002",
+                    "body": "{\"detail\":\"there are values that do not match with the certified data\",\"instance\":\"/users/validate\",\"invalidParams\":[{\"name\":\"name\",\"reason\":\"the value does not match with the certified data\"}],\"status\":409,\"title\":\"Conflict\"}",
+                    "latency": 0,
+                    "statusCode": 409,
+                    "label": "Name not certified",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "body",
+                            "modifier": "taxCode",
+                            "value": "^(CRTCTF90B12C123K|CRTCTF91B12C123K|CRTCTF92B12C123K)$",
+                            "invert": false,
+                            "operator": "regex"
+                        },
+                        {
+                            "target": "body",
+                            "modifier": "name",
+                            "value": "CERTIFIED_NAME",
+                            "invert": true,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "AND",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000207003",
+                    "body": "{\"detail\":\"there are values that do not match with the certified data\",\"instance\":\"/users/validate\",\"invalidParams\":[{\"name\":\"surname\",\"reason\":\"the value does not match with the certified data\"}],\"status\":409,\"title\":\"Conflict\"}",
+                    "latency": 0,
+                    "statusCode": 409,
+                    "label": "Surname not certified",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "body",
+                            "modifier": "taxCode",
+                            "value": "^(CRTCTF90B12C123K|CRTCTF91B12C123K|CRTCTF92B12C123K)$",
+                            "invert": false,
+                            "operator": "regex"
+                        },
+                        {
+                            "target": "body",
+                            "modifier": "surname",
+                            "value": "CERTIFIED_SURNAME",
+                            "invert": true,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "AND",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000207004",
+                    "body": "{\"detail\":\"Request took too long to complete.\",\"status\":503,\"title\":\"Service Unavailable\"}",
+                    "latency": 0,
+                    "statusCode": 503,
+                    "label": "Generic error",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "body",
+                            "modifier": "taxCode",
+                            "value": "CRTCTF93B12C124K",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
                     "crudKey": "id",
                     "callbacks": []
                 }
@@ -237,7 +569,160 @@
                     "body": "",
                     "latency": 0,
                     "statusCode": 201,
-                    "label": "",
+                    "label": "Created",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000208001",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 403,
+                    "label": "Not allowed",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "body",
+                            "modifier": "billingData.taxCode",
+                            "value": "44444444444",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000208002",
+                    "body": "{\"detail\":\"Request took too long to complete.\",\"status\":503,\"title\":\"Service Unavailable\"}",
+                    "latency": 0,
+                    "statusCode": 503,
+                    "label": "Generic error",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "body",
+                            "modifier": "billingData.taxCode",
+                            "value": "^(11111111111|33445673211)$",
+                            "invert": false,
+                            "operator": "regex"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000208003",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 409,
+                    "label": "Certified user with wrong name",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "body",
+                            "modifier": "$.users[*].taxCode",
+                            "value": "XXXXXX00A00X000X",
+                            "invert": false,
+                            "operator": "equals"
+                        },
+                        {
+                            "target": "body",
+                            "modifier": "$.users[?(@.taxCode=='XXXXXX00A00X000X')].name",
+                            "value": "CERTIFIED_NAME",
+                            "invert": true,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "AND",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000208004",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 409,
+                    "label": "Certified user with wrong surname",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "body",
+                            "modifier": "$.users[*].taxCode",
+                            "value": "XXXXXX00A00X000X",
+                            "invert": false,
+                            "operator": "equals"
+                        },
+                        {
+                            "target": "body",
+                            "modifier": "$.users[?(@.taxCode=='XXXXXX00A00X000X')].surname",
+                            "value": "CERTIFIED_SURNAME",
+                            "invert": true,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "AND",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000109",
+            "type": "http",
+            "documentation": "getTaxonomiesByQuery",
+            "method": "get",
+            "endpoint": "party-registry-proxy/v1/geotaxonomies",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000209",
+                    "body": "{{data 'geoTaxonomy'}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedGeoTaxonomy",
                     "headers": [],
                     "bodyType": "INLINE",
                     "filePath": "",
@@ -257,18 +742,18 @@
             "streamingInterval": 0
         },
         {
-            "uuid": "6f1d2a3b-0000-4000-8000-000000000109",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000110",
             "type": "http",
-            "documentation": "getTaxonomiesByQuery",
+            "documentation": "checkRecipientCode",
             "method": "get",
-            "endpoint": "party-registry-proxy/v1/geotaxonomies",
+            "endpoint": "onboarding/v2/institutions/onboarding/recipient-code/verification",
             "responses": [
                 {
-                    "uuid": "6f1d2a3b-0000-4000-8000-000000000209",
-                    "body": "[{\"code\":\"058091\",\"desc\":\"ROMA - COMUNE\",\"istat_code\":\"058091\",\"province_id\":\"058\",\"province_abbreviation\":\"RM\",\"region_id\":\"12\",\"country\":\"100\",\"country_abbreviation\":\"IT\",\"enabled\":true}]",
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000210",
+                    "body": "\"{{dataRaw 'recipientCodes' (queryParam 'recipientCode')}}\"",
                     "latency": 0,
                     "statusCode": 200,
-                    "label": "",
+                    "label": "mockRecipientCodeValidation",
                     "headers": [],
                     "bodyType": "INLINE",
                     "filePath": "",
@@ -279,6 +764,33 @@
                     "disableTemplating": false,
                     "fallbackTo404": false,
                     "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000210002",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "Code not in mockRecipientCodeValidation",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "templating",
+                            "modifier": "{{#unless (dataRaw 'recipientCodes' (queryParam 'recipientCode'))}}missing{{/unless}}",
+                            "value": "missing",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
                     "crudKey": "id",
                     "callbacks": []
                 }
@@ -324,6 +836,10 @@
         {
             "type": "route",
             "uuid": "6f1d2a3b-0000-4000-8000-000000000108"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000110"
         }
     ],
     "proxyMode": false,
@@ -394,6 +910,13 @@
             "name": "geotaxonomies",
             "documentation": "Generated by yarn mock:sync from src/lib/__mocks__",
             "value": "[\n  {\n    \"country\": \"100\",\n    \"enabled\": true,\n    \"code\": \"082053\",\n    \"desc\": \"MILANO - COMUNE\",\n    \"istat_code\": \"082050\",\n    \"province_id\": \"082\",\n    \"province_abbreviation\": \"MI\",\n    \"region_id\": \"19\",\n    \"country_abbreviation\": \"IT\"\n  },\n  {\n    \"country\": \"100\",\n    \"enabled\": true,\n    \"code\": \"082053\",\n    \"desc\": \"ROMA - COMUNE\",\n    \"istat_code\": \"082051\",\n    \"province_id\": \"082\",\n    \"province_abbreviation\": \"PA\",\n    \"region_id\": \"19\",\n    \"country_abbreviation\": \"IT\"\n  }\n]"
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000306",
+            "id": "recipientCodes",
+            "name": "recipientCodes",
+            "documentation": "Generated by yarn mock:sync from src/lib/__mocks__",
+            "value": "{\n  \"A1B2C3\": \"ACCEPTED\",\n  \"A2B3C4\": \"ACCEPTED\",\n  \"A3B4C5\": \"ACCEPTED\",\n  \"AABBC1\": \"DENIED_NO_ASSOCIATION\",\n  \"2A3B4C\": \"DENIED_NO_BILLING\"\n}"
         }
     ],
     "callbacks": []
