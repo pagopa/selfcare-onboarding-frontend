@@ -2044,6 +2044,373 @@
             "responseMode": null,
             "streamingMode": null,
             "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000137",
+            "type": "http",
+            "documentation": "verifyOnboarding",
+            "method": "post",
+            "endpoint": "onboarding/v2/tokens/:onboardingId/verify",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000237",
+                    "body": "{{{stringify (dataRaw 'onboardingRequests' (urlParam 'onboardingId'))}}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedOnboardingRequestData by token",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000237001",
+                    "body": "{\"detail\":\"Request took too long to complete.\",\"status\":503,\"title\":\"Service Unavailable\"}",
+                    "latency": 0,
+                    "statusCode": 503,
+                    "label": "Generic error (genericError)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "params",
+                            "modifier": "onboardingId",
+                            "value": "genericError",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000237002",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 403,
+                    "label": "Not allowed (notAllowed)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "params",
+                            "modifier": "onboardingId",
+                            "value": "notAllowed",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000237003",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "Unknown token",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "templating",
+                            "modifier": "{{#unless (dataRaw 'onboardingRequests' (urlParam 'onboardingId'))}}missing{{/unless}}",
+                            "value": "missing",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000138",
+            "type": "http",
+            "documentation": "completeOnboardingContract",
+            "method": "post",
+            "endpoint": "onboarding/v2/tokens/:onboardingId/complete",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000238",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "Not mocked token",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000238001",
+                    "body": "{\"detail\":\"Bad request\",\"status\":400,\"title\":\"Bad Request\"}",
+                    "latency": 0,
+                    "statusCode": 400,
+                    "label": "Bad request (error)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "params",
+                            "modifier": "onboardingId",
+                            "value": "error",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000238002",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 204,
+                    "label": "Completed (pendingRequest)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "params",
+                            "modifier": "onboardingId",
+                            "value": "pendingRequest",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000139",
+            "type": "http",
+            "documentation": "completeUsersOnboardingContract",
+            "method": "post",
+            "endpoint": "onboarding/v2/tokens/:onboardingId/complete-onboarding-users",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000239",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "Not mocked token",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000239001",
+                    "body": "{\"detail\":\"Bad request\",\"status\":400,\"title\":\"Bad Request\"}",
+                    "latency": 0,
+                    "statusCode": 400,
+                    "label": "Bad request (error)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "params",
+                            "modifier": "onboardingId",
+                            "value": "error",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000239002",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 204,
+                    "label": "Completed (pendingRequest)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "params",
+                            "modifier": "onboardingId",
+                            "value": "pendingRequest",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000140",
+            "type": "http",
+            "documentation": "deleteOnboardingRequest",
+            "method": "delete",
+            "endpoint": "onboarding/v2/tokens/:onboardingId/complete",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000240",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 404,
+                    "label": "Not mocked token",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000240001",
+                    "body": "{\"detail\":\"Bad request\",\"status\":400,\"title\":\"Bad Request\"}",
+                    "latency": 0,
+                    "statusCode": 400,
+                    "label": "Bad request (error)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "params",
+                            "modifier": "onboardingId",
+                            "value": "error",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000240002",
+                    "body": "",
+                    "latency": 0,
+                    "statusCode": 204,
+                    "label": "Completed (pendingRequest)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "params",
+                            "modifier": "onboardingId",
+                            "value": "pendingRequest",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
         }
     ],
     "rootChildren": [
@@ -2190,6 +2557,22 @@
         {
             "type": "route",
             "uuid": "6f1d2a3b-0000-4000-8000-000000000136"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000137"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000138"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000139"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000140"
         }
     ],
     "proxyMode": false,
