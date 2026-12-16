@@ -1678,6 +1678,64 @@
             "responseMode": null,
             "streamingMode": null,
             "streamingInterval": 0
+        },
+        {
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000130",
+            "type": "http",
+            "documentation": "getInstitutions (user parties)",
+            "method": "get",
+            "endpoint": "onboarding/v1/institutions",
+            "responses": [
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000000230",
+                    "body": "{{data 'userParties'}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedBaseParties",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": true,
+                    "crudKey": "id",
+                    "callbacks": []
+                },
+                {
+                    "uuid": "6f1d2a3b-0000-4000-8000-000000230001",
+                    "body": "{{data 'pspUserParties'}}",
+                    "latency": 0,
+                    "statusCode": 200,
+                    "label": "mockedBasePspParties (prod-dashboard-psp)",
+                    "headers": [],
+                    "bodyType": "INLINE",
+                    "filePath": "",
+                    "databucketID": "",
+                    "sendFileAsBody": false,
+                    "rules": [
+                        {
+                            "target": "query",
+                            "modifier": "productId",
+                            "value": "prod-dashboard-psp",
+                            "invert": false,
+                            "operator": "equals"
+                        }
+                    ],
+                    "rulesOperator": "OR",
+                    "disableTemplating": false,
+                    "fallbackTo404": false,
+                    "default": false,
+                    "crudKey": "id",
+                    "callbacks": []
+                }
+            ],
+            "responseMode": null,
+            "streamingMode": null,
+            "streamingInterval": 0
         }
     ],
     "rootChildren": [
@@ -1796,6 +1854,10 @@
         {
             "type": "route",
             "uuid": "6f1d2a3b-0000-4000-8000-000000000129"
+        },
+        {
+            "type": "route",
+            "uuid": "6f1d2a3b-0000-4000-8000-000000000130"
         }
     ],
     "proxyMode": false,
