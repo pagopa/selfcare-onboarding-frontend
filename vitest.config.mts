@@ -44,24 +44,28 @@ export default defineConfig({
     },
     coverage: {
       provider: 'v8',
+      // Every application source counts, including files no test imports yet
+      include: ['src/**/*.{ts,tsx}'],
       exclude: [
-        'src/index.tsx',
-        'src/reportWebVitals.ts',
-        'src/utils/constants.ts',
-        'src/consentAndAnalyticsConfiguration.ts',
-        'src/model',
-        'src/views/onboardingPremium/components/subProductStepPricingPlan/*',
-        'e2e/**',
-        'src/locale/**',
+        // Tests, their setup, helpers and mocks
+        'src/**/__tests__/**',
+        'src/**/*.test.{ts,tsx}',
         'src/**/__mocks__/**',
         'src/setupTests.ts',
-        'src/assets/**',
         'src/utils/test/**',
-        'src/utils/config.json',
-        'src/**/__tests__/**',
-        'src/App.tsx',
-        'src/redux/store.ts',
+        // Generated API clients (openApi/generated-* is outside src)
+        'src/api/generated/**',
+        // Type declarations and data-only translations
+        'src/**/*.d.ts',
+        'src/locale/{it,en,fr,de,sl}.ts',
+        // Browser bootstrap and performance tooling
+        'src/index.tsx',
+        'src/reportWebVitals.ts',
       ],
+      thresholds: {
+        lines: 80,
+        branches: 80,
+      },
     },
   },
 });
