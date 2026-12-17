@@ -62,6 +62,8 @@ export default defineConfig({
         'src/index.tsx',
         'src/reportWebVitals.ts',
       ],
+      // Type-only files (e.g. most of src/model) have no statements: hide them instead of listing them at 0%
+      reporter: [['text', { skipEmpty: true }], ['html', { skipEmpty: true }], 'clover', 'json'],
       thresholds: {
         lines: 80,
         branches: 80,
