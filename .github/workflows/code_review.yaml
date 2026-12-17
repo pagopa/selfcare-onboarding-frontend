@@ -2,6 +2,9 @@ name: Code Review
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
   pull_request:
     types:
       - opened
@@ -24,6 +27,9 @@ jobs:
     steps:
       - name: Check-out code
         uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          # SonarCloud needs the full history to detect new code and blame lines
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@1e60f620b9541d16bece96c5465dc8ee9832be0b # v4.0.3
@@ -42,7 +48,7 @@ jobs:
 
       # Check where find DANGER_GITHUB_API_TOKEN secret
       - name: Danger CI
-        if: ${{ env.DANGER_GITHUB_API_TOKEN != '' }}
+        if: ${{ env.DANGER_GITHUB_API_TOKEN != '' && github.event_name == 'pull_request' }}
         run: yarn danger ci
         shell: bash
         env:
@@ -50,3 +56,9 @@ jobs:
 
       - name: Unit tests exec
         run: yarn test:coverage
+
+      # Reads coverage/lcov.info and sonar-project.properties; fails if the quality gate fails
+      - name: SonarCloud scan
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
