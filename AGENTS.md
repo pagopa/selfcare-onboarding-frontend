@@ -23,7 +23,7 @@ Without `yarn generate`, `tsc` and many tests fail with missing-module errors. R
 | Format | `yarn prettify` |
 | Unit tests | `yarn test` |
 | Single test file | `yarn vitest run src/path/to/file.test.tsx` |
-| Coverage | `yarn test:coverage` |
+| Coverage | `yarn test:coverage` (fails below 80% lines/branches) |
 | E2E | `yarn test:e2e:local` (needs a running app and `.env.development.local`) |
 
 ## Definition of done
