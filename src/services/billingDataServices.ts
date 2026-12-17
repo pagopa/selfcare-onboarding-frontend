@@ -17,7 +17,7 @@ export const verifyRecipientCodeIsValid = async (
     if (uoSelected && result && result === 'DENIED_NO_BILLING') {
       void formik.setFieldValue('recipientCode', undefined);
     }
-    setRecipientCodeStatus(result);
+    setRecipientCodeStatus(result ?? 'DENIED_NO_ASSOCIATION');
   } catch (_error) {
     setRecipientCodeStatus('DENIED_NO_ASSOCIATION');
   }

@@ -15,8 +15,9 @@ Without `yarn generate`, `tsc` and many tests fail with missing-module errors. R
 
 | Task | Command |
 |---|---|
-| Dev server | `yarn start` |
-| Dev server on Mockoon | `yarn mock:start` + `yarn start:mockoon` (two terminals) |
+| Dev server (Mockoon on port 3001 + Vite) | `yarn start` |
+| Dev server with in-app mocks (`VITE_MOCK_API=true`) | `yarn start:in-app-mocks` |
+| Mockoon data buckets from the unit mocks | `yarn mock:sync` |
 | Type-check | `yarn tsc --noEmit` |
 | Lint | `yarn lint` (`yarn lint-autofix` to fix) |
 | Format | `yarn prettify` |
