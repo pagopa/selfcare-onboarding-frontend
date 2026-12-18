@@ -63,7 +63,14 @@ export default defineConfig({
         'src/reportWebVitals.ts',
       ],
       // Type-only files (e.g. most of src/model) have no statements: hide them instead of listing them at 0%
-      reporter: [['text', { skipEmpty: true }], ['html', { skipEmpty: true }], 'clover', 'json'],
+      // lcov is read by SonarCloud (sonar-project.properties)
+      reporter: [
+        ['text', { skipEmpty: true }],
+        ['html', { skipEmpty: true }],
+        'clover',
+        'json',
+        'lcov',
+      ],
       thresholds: {
         lines: 80,
         branches: 80,

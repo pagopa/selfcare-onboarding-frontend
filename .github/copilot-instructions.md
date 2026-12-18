@@ -10,6 +10,7 @@ SelfCare onboarding flow (PagoPA): React 18 + TypeScript SPA built with Vite, MU
 - `yarn test` – Vitest (jsdom); single file: `yarn vitest run src/path/to/file.test.tsx`
 - `yarn test:coverage`, `yarn test:e2e:local` (Playwright in `e2e/`)
   - Coverage measures every file in `src/**` (tested or not), excluding tests, mocks, test helpers, generated clients, locales, type declarations and the browser bootstrap (`vitest.config.mts`); CI fails below 80% lines/branches.
+  - CI (`code_review.yaml`) sends `coverage/lcov.info` to SonarCloud (`sonar-project.properties`, whose exclusions must stay aligned with Vitest) and fails if the quality gate (80% overall coverage) fails.
 - `yarn lint` / `yarn lint-autofix`, `yarn prettify`
 
 ## Architecture
